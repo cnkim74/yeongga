@@ -80,11 +80,11 @@ const YEONGI_ALBUMS: Record<string, { main?: string; albums: string[] }> = {
       "ev-2023-0203-chonghoe",
       "ev-2023-0515-seminar",
       "ev-2023-0914-wonro",
-      "ev-2024-wonro-11",
-      "ev-2024-wonro-13",
       "ev-2024-0119-chonghoe",
       "ev-2024-0402-isahoe",
+      "ev-2024-wonro-11", // 2024.4.17
       "ev-2024-0423-yecheon",
+      "ev-2024-wonro-13", // 2024.11.20
     ],
   },
   // 제9대 박대섭 회장 (2025.2.6 ~)
