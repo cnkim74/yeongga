@@ -6161,6 +6161,37 @@ async function init(client: Client) {
     await markMigration(client, "directory-edit-2026-12-02-v1");
   }
 
+  // 회원 명단 — 새 회원 7명 추가 (2026-12-02 사용자 요청 표 그대로)
+  if (!(await hasMigration(client, "directory-add-2026-12-02-v1"))) {
+    // [이름, 한자, 직장·직위, 경력]
+    const ADD: [string, string | null, string, string][] = [
+      ["권기창", "權奇菖", "안동시장", "안동대 교수"],
+      ["정태주", "鄭泰柱", "국립경국대학교 총장", ""],
+      ["이대원", null, "안동상공회의소 소장", ""],
+      ["임대식", "林大植", "안동문화원 원장", ""],
+      ["김준영", "金俊英", "안동제비원전통식품㈜ 대표", "(사)중소기업청년융합회 이사장"],
+      ["김호태", null, "안동문화원 원장", ""],
+      ["권재동", null, "안동명가김치 대표", "율광건설 대표"],
+    ];
+    for (const [name, hanja, position, career] of ADD) {
+      await client.execute({
+        sql: `INSERT INTO directory_members (name, hanja, position, career, page_no, sort_key)
+              SELECT ?, ?, ?, ?, NULL, ?
+              WHERE NOT EXISTS (SELECT 1 FROM directory_members WHERE name = ?)`,
+        args: [name, hanja, position, career, name, name],
+      });
+    }
+    const cnt = await client.execute("SELECT COUNT(*) AS n FROM directory_members");
+    const n = Number((cnt.rows[0] as unknown as { n: number }).n);
+    if (n > 0) {
+      await client.execute({
+        sql: "INSERT OR REPLACE INTO directory_meta (key, value) VALUES ('count', ?)",
+        args: [String(n)],
+      });
+    }
+    await markMigration(client, "directory-add-2026-12-02-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
