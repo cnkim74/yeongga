@@ -6192,6 +6192,30 @@ async function init(client: Client) {
     await markMigration(client, "directory-add-2026-12-02-v1");
   }
 
+  // 갤러리 (2026-12-02 요청) — 제목이 비슷한 2024년 원로 간담회 앨범 둘을 날짜로 나눈다.
+  // 8-11호 2면: 4월17일 원로회원 간담회 / 8-13호 2면: 2024년 11월20일 원로회의 간담회.
+  // 이름이 처음 넣은 그대로일 때만 바꾼다(집무실에서 고친 이름은 두다).
+  if (!(await hasMigration(client, "gallery-wonro-2024-dates-v1"))) {
+    const FIX: [slug: string, oldName: string, newName: string, date: string][] = [
+      ["ev-2024-wonro-11", "원로회원 간담회", "4월 17일 원로회원 간담회", "2024-04-17"],
+      ["ev-2024-wonro-13", "원로회의 간담회", "11월 20일 원로회의 간담회", "2024-11-20"],
+    ];
+    for (const [slug, oldName, newName, date] of FIX) {
+      await client.execute({
+        sql: `UPDATE photo_categories SET name = ?, event_date = COALESCE(event_date, ?)
+               WHERE slug = ? AND name = ?`,
+        args: [newName, date, slug, oldName],
+      });
+      await client.execute({
+        sql: `UPDATE photos SET taken_at = ?
+               WHERE taken_at = '2024'
+                 AND category_id = (SELECT id FROM photo_categories WHERE slug = ?)`,
+        args: [date, slug],
+      });
+    }
+    await markMigration(client, "gallery-wonro-2024-dates-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
