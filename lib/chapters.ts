@@ -89,7 +89,7 @@ export const allChapters: Chapter[] = [
   {
     slug: "munhwasang",
     number: "九",
-    title: "역대 영가문화상·선행상·공로상 수상자",
+    title: "명예의 전당",
     subtitle: "영가문화상 · 선행상 · 공로상",
     description:
       "영가회가 드린 상의 기록입니다. 영가문화상, 영가선행상, 그리고 회에 공을 세운 분께 드린 공로패·감사패를 모았습니다.",

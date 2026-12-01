@@ -12,7 +12,7 @@ import {
 import { getChapter, isBlindedHref } from "@/lib/chapters";
 
 export const metadata = {
-  title: "영가상 — 영가회 아카이브",
+  title: "명예의 전당 — 영가회 아카이브",
   description:
     "영가회가 드려 온 상의 기록 — 영가문화상, 영가선행상, 공로상(공로패·감사패).",
 };
@@ -158,7 +158,7 @@ export default async function AwardsPage() {
           <div className={`kicker mb-5 ${heroImage ? "text-white/70" : "text-[var(--color-ink-mute)]"}`}>
             {getChapter("munhwasang")?.number ?? "九"} · 永嘉賞
           </div>
-          <h1 className="display text-5xl sm:text-7xl mb-6 max-w-3xl">영가상</h1>
+          <h1 className="display text-5xl sm:text-7xl mb-6 max-w-3xl">명예의 전당</h1>
           <p className={`text-base sm:text-lg max-w-2xl leading-relaxed ${heroImage ? "text-white/85" : "text-[var(--color-ink-soft)]"}`}>
             영가회가 드려 온 상의 기록입니다. 2006년부터 고장의 문화를 지켜 온
             사람과 단체에 영가문화상을, 2022년부터 이웃을 위해 애써 온 분께
