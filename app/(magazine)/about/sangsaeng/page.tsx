@@ -1,8 +1,5 @@
-import Link from "next/link";
 import { PageHeroBg } from "@/components/PageHeroBg";
 import { AboutTabs } from "@/components/AboutTabs";
-import { getArticleBySlug } from "@/lib/articles-db";
-import { isPublicChapter, unlinkBlindedChapters } from "@/lib/chapters";
 import {
   SANGSAENG_BASE_DATE,
   SANGSAENG_GROUPS,
@@ -10,7 +7,6 @@ import {
   SANGSAENG_OFFICERS,
   SANGSAENG_ORGANIZE,
   SANGSAENG_PURPOSE,
-  SANGSAENG_ROSTER,
   SANGSAENG_TOTAL,
 } from "@/lib/sangsaeng";
 
@@ -19,15 +15,10 @@ export const revalidate = 3600;
 export const metadata = {
   title: "상생지원위원회 — 영가회",
   description:
-    "회원과 회원 기업의 애로사항을 돕기 위해 둔 상생지원위원회입니다. 분야별 위원 편성을 담았습니다.",
+    "회원과 회원 기업의 애로사항을 돕기 위해 둔 상생지원위원회입니다. 분야별 위원 편성과 명단을 담았습니다.",
 };
 
-export default async function SangsaengPage() {
-  const roster = await getArticleBySlug(
-    SANGSAENG_ROSTER.chapter,
-    SANGSAENG_ROSTER.slug,
-  );
-
+export default function SangsaengPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-[var(--color-bg-soft)] pt-40 pb-16 sm:pb-20">
@@ -107,7 +98,7 @@ export default async function SangsaengPage() {
           </ol>
 
           {/* 분야 편성 */}
-          <h2 className="display-md text-2xl sm:text-3xl mb-3">분야 편성</h2>
+          <h2 id="roster" className="display-md text-2xl sm:text-3xl mb-3 scroll-mt-28">분야 편성 · 위원 명단</h2>
           <p className="mb-8 text-sm leading-relaxed text-[var(--color-ink-mute)]">
             {SANGSAENG_BASE_DATE} 편성표 기준. 모두 {SANGSAENG_GROUPS.reduce(
               (n, g) => n + g.fields.length,
@@ -118,69 +109,34 @@ export default async function SangsaengPage() {
           </p>
 
           {SANGSAENG_GROUPS.map((g) => (
-            <div key={g.title} className="mb-10">
+            <div key={g.title} className="mb-12">
               <h3 className="mb-4 text-lg font-semibold text-[var(--color-ink)]">
                 {g.title}
               </h3>
-              <div className="overflow-hidden rounded-lg border border-[var(--color-rule)]">
-                <table className="w-full text-left">
-                  <thead className="bg-[var(--color-bg-soft)]">
-                    <tr>
-                      <th className="px-4 py-3 text-sm font-semibold text-[var(--color-ink-mute)]">
-                        분야
-                      </th>
-                      <th className="w-24 px-4 py-3 text-right text-sm font-semibold text-[var(--color-ink-mute)]">
-                        위원
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {g.fields.map((f) => (
-                      <tr
-                        key={f.label}
-                        className="border-t border-[var(--color-rule)]"
-                      >
-                        <td className="px-4 py-3 text-[var(--color-ink)]">
-                          {f.label}
-                        </td>
-                        <td className="px-4 py-3 text-right font-mono tabular-nums text-[var(--color-ink-soft)]">
-                          {f.count}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <ul className="border-t border-[var(--color-rule)]">
+                {g.fields.map((f) => (
+                  <li
+                    key={f.label}
+                    className="flex flex-col gap-2 border-b border-[var(--color-rule)] px-1 py-4 sm:flex-row sm:gap-6"
+                  >
+                    <div className="flex shrink-0 items-baseline gap-2 sm:w-44 sm:flex-col sm:gap-0.5">
+                      <span className="font-semibold text-[var(--color-ink)]">
+                        {f.label}
+                      </span>
+                      <span className="text-sm text-[var(--color-ink-mute)]">
+                        {f.count}명
+                      </span>
+                    </div>
+                    <ul className="min-w-0 space-y-1 text-[var(--color-ink-soft)] leading-relaxed">
+                      {f.names.map((n, i) => (
+                        <li key={i}>{n}</li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ul>
             </div>
           ))}
-
-          {/* 위원 편성표 — 자취 장의 글에서 읽어 와 그대로 이어 붙인다 */}
-          <h2 className="display-md text-2xl sm:text-3xl mb-6">위원 편성표</h2>
-          {roster ? (
-            <>
-              <div
-                className="prose-body mb-6"
-                dangerouslySetInnerHTML={{ __html: unlinkBlindedChapters(roster.html) }}
-              />
-              {/* 편성표 글이 든 장(자취)이 가려져 있으면 따로 보기 링크는 감춘다 */}
-              {isPublicChapter(SANGSAENG_ROSTER.chapter) ? (
-              <p className="mb-12 text-sm text-[var(--color-ink-mute)]">
-                <Link
-                  href={`/archive/${SANGSAENG_ROSTER.chapter}/${SANGSAENG_ROSTER.slug}`}
-                  className="underline hover:text-[var(--color-ink)]"
-                >
-                  편성표만 따로 보기
-                </Link>
-              </p>
-              ) : (
-                <div className="mb-12" />
-              )}
-            </>
-          ) : (
-            <p className="mb-12 rounded-lg border border-[var(--color-rule)] bg-[var(--color-bg-soft)] px-5 py-4 text-base leading-relaxed text-[var(--color-ink-soft)]">
-              위원 편성표는 등록 준비 중입니다.
-            </p>
-          )}
 
           <p className="text-sm leading-relaxed text-[var(--color-ink-mute)]">
             편집 메모 — 편성표 원문의 &lsquo;화혜&rsquo;는 화훼로,
