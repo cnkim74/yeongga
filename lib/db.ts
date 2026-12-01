@@ -6262,6 +6262,44 @@ async function init(client: Client) {
     await markMigration(client, "gallery-1dae-40y-2026-12-02-v1");
   }
 
+  // 2026년 4차 이사회 (2026-12-01) — 행사 글과 갤러리 앨범(사용자가 준 사진 8장).
+  if (!(await hasMigration(client, "isahoe-4cha-2026-v1"))) {
+    await restoreArticlesFromFiles(client, [["moim", "9dae-2026-isahoe-4cha"]]);
+    const gfile = path.join(process.cwd(), "content", "gallery", "events-2026.json");
+    if (fs.existsSync(gfile)) {
+      type Ev = {
+        slug: string; year: number; event_date: string | null; name: string;
+        description: string; source: string;
+        photos: { url: string; title: string; source: string }[];
+      };
+      const e = (JSON.parse(fs.readFileSync(gfile, "utf8")) as Ev[]).find(
+        (x) => x.slug === "ev-2026-1201-isahoe"
+      );
+      if (e) {
+        const desc = [e.description, e.source].filter(Boolean).join(" · ");
+        await client.execute({
+          sql: `INSERT OR IGNORE INTO photo_categories (name, slug, description, cover_url, position, year, event_date, hidden)
+                VALUES (?, ?, ?, ?, 0, ?, ?, 0)`,
+          args: [e.name, e.slug, desc, e.photos[0]?.url ?? null, e.year, e.event_date],
+        });
+        const found = await client.execute({ sql: "SELECT id FROM photo_categories WHERE slug = ?", args: [e.slug] });
+        const cid = Number((found.rows[0] as unknown as { id: number }).id);
+        const have = await client.execute({ sql: "SELECT COUNT(*) AS n FROM photos WHERE category_id = ?", args: [cid] });
+        if (Number((have.rows[0] as unknown as { n: number }).n) === 0) {
+          await client.batch(
+            e.photos.map((ph, pos) => ({
+              sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+                    VALUES (?, ?, ?, ?, ?, ?, 'public')`,
+              args: [cid, ph.title, ph.source, ph.url, e.event_date ?? String(e.year), pos] as (string | number | null)[],
+            })),
+            "write"
+          );
+        }
+      }
+    }
+    await markMigration(client, "isahoe-4cha-2026-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
