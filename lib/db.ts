@@ -6095,6 +6095,72 @@ async function init(client: Client) {
     await markMigration(client, "yeongi-9dae-goryeo-2026-12-02-v1");
   }
 
+  // 회원 명단 수정 (2026-12-02 사용자 요청 표 그대로). 이름마다 한 사람뿐인 것을 확인했다.
+  // 빈 칸은 그대로 두고, 적힌 칸만 바꾼다. 'x'·'경력 삭제'는 그 칸을 비운다.
+  // 표 아래 7명(권기창·정태주·이대원·임대식·김준영·김호태·권재동)은 명단에 없어 넣지 않았다.
+  if (!(await hasMigration(client, "directory-edit-2026-12-02-v1"))) {
+    // [이름, 한자, 직장·직위, 경력] — null 은 그대로 둠
+    const EDIT: [string, string | null, string | null, string | null][] = [
+      ["강감창", "姜玪昌", "SH공사 이사 겸 ESG경영위원장", "서울시 시의원 3선"],
+      ["강원옥", null, "영가회 사무국장", null],
+      ["강익구", null, "뷰티 귀금속 도매 대표", "재경 안동시 일직면 향우회장, 재경 예일매디텍고 총동문회장"],
+      ["권기원", "權奇元", "다경에스앤디 대표, 실내건축업", null],
+      ["권영규", null, "대한 적십지사 서울지사 회장", null],
+      ["권영명", "權寧明", null, null],
+      ["권영하", "權寧河", "주) 장보로로지스 대표이사, 재경 경안고 동문회 회장", null],
+      ["권오을", null, "국가보훈부 장관", null],
+      ["권정섭", "權貞燮", null, null],
+      ["권혁수", "權赫洙", null, ""],
+      ["김동진", "金東鎭", "주식회사 제이엠로보틱스 대표이사", null],
+      ["김왕구", "金汪九", "군사정보발전 연구소 고문", null],
+      ["김해천", "金海天", null, null],
+      ["남연호", "南然豪", null, null],
+      ["류경희", null, "노무법인 와이케이 대표", "고용노동부 산업안전본부장, 중당노동위원회 사무처장"],
+      ["류성걸", null, "", "제19,21대 국회의원,  기획재정부 제2차관"],
+      ["박형배", "朴亨培", null, null],
+      ["서명교", "徐明敎", null, null],
+      ["이원석", "李遠錫", null, null],
+      ["이유대", "李裕旲", null, null],
+      ["이재갑", "李在甲", null, null],
+      ["이정권", "李正權", null, null],
+      ["이정환", "李廷煥", null, null],
+      ["임섬근", "林閃根", null, null],
+      ["정문황", "鄭文煌", null, null],
+      ["정의원", "鄭義源", null, null],
+      ["조영두", "曺永斗", null, null],
+      ["황인수", "黃仁洙", null, null],
+      ["황현대", "黃鉉垈", null, null],
+    ];
+    for (const [name, hanja, position, career] of EDIT) {
+      await client.execute({
+        sql: `UPDATE directory_members
+                 SET hanja = COALESCE(?, hanja),
+                     position = COALESCE(?, position),
+                     career = COALESCE(?, career)
+               WHERE name = ?`,
+        args: [hanja, position, career, name],
+      });
+    }
+    // 이름 바로잡음: 윤흥식 → 윤홍식(尹洪植)
+    await client.execute(
+      `UPDATE directory_members SET name = '윤홍식', sort_key = '윤홍식', hanja = '尹洪植'
+        WHERE name = '윤흥식'`
+    );
+    // 삭제 요청 2명
+    await client.execute(
+      `DELETE FROM directory_members WHERE name IN ('금창태', '김해길')`
+    );
+    const cnt = await client.execute("SELECT COUNT(*) AS n FROM directory_members");
+    const n = Number((cnt.rows[0] as unknown as { n: number }).n);
+    if (n > 0) {
+      await client.execute({
+        sql: "INSERT OR REPLACE INTO directory_meta (key, value) VALUES ('count', ?)",
+        args: [String(n)],
+      });
+    }
+    await markMigration(client, "directory-edit-2026-12-02-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
