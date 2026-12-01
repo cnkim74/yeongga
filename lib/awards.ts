@@ -202,6 +202,33 @@ export const MERIT_ROWS: MeritRow[] = [
     href: "/archive/moim/9dae-2026-sinnyeon-chonghoe-49",
     note: "회순에는 ‘유공자 표창’으로 적혀 있습니다.",
   },
+  {
+    date: "2026 가을",
+    occasion: "방문 수여",
+    kind: "감사패",
+    who: ["권인소 한국과학기술연구원(KIST) 특임연구원"],
+    source: "영가회보 9-7호 2면",
+    href: "/archive/moim/hoebo-9-7-kwon-inso-gamsapae",
+    note: "6월 제5회 영가포럼에서 ‘AI기술 도전과 한계’를 주제로 특강을 한 데 대한 감사패. 수여한 날짜는 회보에 적혀 있지 않습니다.",
+  },
+  {
+    date: "2026.11.20",
+    occasion: "방문 수여",
+    kind: "감사패",
+    who: ["최명배 엑시콘그룹 회장"],
+    source: "영가회 발전 유공 회원 방문 감사패 전달",
+    href: "/archive/moim/9dae-2026-yugong-hoewon-gamsapae",
+    note: "창립 50주년을 맞아 영가회 존속과 발전에 공로가 큰 회원을 찾아 드렸습니다.",
+  },
+  {
+    date: "2026.11.24",
+    occasion: "방문 수여",
+    kind: "감사패",
+    who: ["류진 풍산그룹 회장"],
+    source: "영가회 발전 유공 회원 방문 감사패 전달",
+    href: "/archive/moim/9dae-2026-yugong-hoewon-gamsapae",
+    note: "창립 50주년을 맞아 영가회 존속과 발전에 공로가 큰 회원을 찾아 드렸습니다.",
+  },
 ];
 
 /** 상이 어떻게 만들어지고 바뀌어 왔는지 */
