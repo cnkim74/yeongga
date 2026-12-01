@@ -6022,6 +6022,42 @@ async function init(client: Client) {
     await markMigration(client, "geul-cover-unsplash-2026-11-28-v2");
   }
 
+  // 연혁 (2026-12-02 요청) — 『영가회보』 발간 재개 글(hoebo-buhwal-2022)을 8대 문상부 회장 글의
+  // '『영가회보』 발행 재개' 항목 안으로 합친다. 8대 글은 집무실에서 사진을 넣어 파일과 달라졌으므로
+  // 파일로 덮어쓰지 않고, 그 항목 제목 바로 뒤에 회보 글 본문(원문 그대로)만 끼워 넣는다.
+  // 옛 글은 지우지 않고 숨긴다(옛 주소는 next.config 에서 8대 글로 넘긴다).
+  if (!(await hasMigration(client, "yeongi-hoebo-merge-8dae-2026-12-02-v1"))) {
+    const head = "<h2>『영가회보』 발행 재개</h2>";
+    const ins =
+      "<ul>" +
+      "<li><p>2021년 9월&lt;8-1호&gt;부터 2026년 11월 현재&lt;9-7호&gt; 발행</p></li>" +
+      "<li><p>안동 관련 소식, 회원동정, 고향 정보 등의 공유로 영가회 활성화에 기여</p></li>" +
+      "<li><p>코로나19로 인한 방역체제 강화로 모임이나 활동 공백 잔존</p></li>" +
+      "</ul>" +
+      "<p>△ 2022년 12월(8-1호)부터 매년 4회에 타블로이드판 12면 이상 발행</p>" +
+      "<p>※ 2000년 9월~2004년 9월 :  연2회 9회&lt;4-2호&gt;까지 발간후,</p>" +
+      "<p>2005~2011년 : 연1회 발간후 이후 10년간 발행 중단</p>" +
+      "<p>※영가회보 9-7호는 ‘9대 박대섭 회장 체제에 7번째 발행했다’는 의미임</p>";
+    await client.execute({
+      sql: `UPDATE articles SET body = REPLACE(body, ?, ?), updated_at = CURRENT_TIMESTAMP
+            WHERE chapter = 'yeongi' AND slug = '8dae-chuim'
+              AND instr(body, ?) > 0 AND instr(body, '타블로이드판') = 0`,
+      args: [head, head + ins, head],
+    });
+    for (const tag of ["발간재개", "회보부활", "타블로이드", "8-1호", "9-7호", "류준걸", "박대섭", "2022", "2020년대"]) {
+      await client.execute({
+        sql: `INSERT OR IGNORE INTO article_tags (article_id, tag)
+              SELECT id, ? FROM articles WHERE chapter = 'yeongi' AND slug = '8dae-chuim'`,
+        args: [tag],
+      });
+    }
+    await client.execute(
+      `UPDATE articles SET hidden = 1, updated_at = CURRENT_TIMESTAMP
+        WHERE chapter = 'yeongi' AND slug = 'hoebo-buhwal-2022'`
+    );
+    await markMigration(client, "yeongi-hoebo-merge-8dae-2026-12-02-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
