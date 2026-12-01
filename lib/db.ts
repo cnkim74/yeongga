@@ -6058,6 +6058,43 @@ async function init(client: Client) {
     await markMigration(client, "yeongi-hoebo-merge-8dae-2026-12-02-v1");
   }
 
+  // 연혁 (2026-12-02 요청) — 9대 박대섭 회장 글에 고려문화 관련 행사 항목을 더한다.
+  // 근거: 2026-4차 운영협의회 자료(제6회 영가포럼·안동고려문화선양회 발족). 참석 인원은
+  // 자료(170여 명)와 회보 9-7호(200여 명)가 달라 적지 않았다. 사진은 제6회 포럼 글의 사진.
+  // 8대 글과 마찬가지로 집무실 편집본을 덮어쓰지 않고 첫 항목(영가포럼 활성화) 뒤에 끼워 넣는다.
+  if (!(await hasMigration(client, "yeongi-9dae-goryeo-2026-12-02-v1"))) {
+    const anchor =
+      '<div class="ygpr-item"><div class="ygpr-card"><h2>영가회 조직의 비영리사단법인';
+    const item =
+      '<div class="ygpr-item"><div class="ygpr-card">' +
+      "<h2>안동 고려문화 세계화를 위한 제6회 영가포럼 개최 및 안동고려문화선양회 발족 추진</h2>" +
+      "<ul>" +
+      "<li><p>2026.9.10 국회의원회관 제1소회의실 · 1부 주제발표 「코리아의 시작, 안동의 고려문화 세계화」, 2부 주제발표 「2032 세계생활체육대회 유치」</p></li>" +
+      "<li><p>제1소회의실 안팎에 안동 고려문화 관련 사진 전시</p></li>" +
+      "<li><p>안동고려문화선양회 발족 : 2026.11.7 발기인 모임, 후속조치 추진</p></li>" +
+      "</ul>" +
+      '<p><a href="/archive/moim/9dae-2026-forum-6">→ 제6회 영가포럼 — 안동의 고려문화 재조명과 미래전략</a></p>' +
+      "</div>" +
+      '<figure data-type="image" data-align="center" data-width="full" class="article-figure align-center size-full">' +
+      '<img src="https://cdn.yeongga.com/articles/mwytwzfr-ebb2a3bc8d9b.png" alt="제6회 영가포럼" align="center" width="full">' +
+      "<figcaption>2026년 9월 10일 제6회 영가포럼 — 국회의원회관</figcaption></figure>" +
+      "</div>";
+    await client.execute({
+      sql: `UPDATE articles SET body = REPLACE(body, ?, ?), updated_at = CURRENT_TIMESTAMP
+            WHERE chapter = 'yeongi' AND slug = '9dae-chuim'
+              AND instr(body, ?) > 0 AND instr(body, '안동고려문화선양회') = 0`,
+      args: [anchor, item + anchor, anchor],
+    });
+    for (const tag of ["고려문화", "제6회 영가포럼", "안동고려문화선양회", "국회의원회관"]) {
+      await client.execute({
+        sql: `INSERT OR IGNORE INTO article_tags (article_id, tag)
+              SELECT id, ? FROM articles WHERE chapter = 'yeongi' AND slug = '9dae-chuim'`,
+        args: [tag],
+      });
+    }
+    await markMigration(client, "yeongi-9dae-goryeo-2026-12-02-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
