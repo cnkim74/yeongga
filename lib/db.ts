@@ -6216,6 +6216,52 @@ async function init(client: Client) {
     await markMigration(client, "gallery-wonro-2024-dates-v1");
   }
 
+  // 갤러리 (2026-12-02 요청) — 제1대 김해길 회장 시기 사진을 40년사에서 더한다.
+  // 1대 장(27~53쪽)에서 캡션·본문으로 무엇인지 확인되는 것만: 영가문화 제1집 표지(34쪽),
+  // 제2집 〈그 단새 스무해가〉 표지(44쪽, 1998.7.10 발간 — 43쪽 본문). 캡션 없는 49쪽 행사 사진과
+  // 장 끝 단체사진(연도 안 보임)은 넣지 않았다.
+  if (!(await hasMigration(client, "gallery-1dae-40y-2026-12-02-v1"))) {
+    const one = await client.execute(
+      "SELECT id FROM photo_categories WHERE slug = 'ev-1982-0325-munhwa1'"
+    );
+    if (one.rows.length) {
+      const cid = Number((one.rows[0] as unknown as { id: number }).id);
+      await client.execute({
+        sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+              SELECT ?, ?, ?, ?, ?, 1, 'public'
+              WHERE NOT EXISTS (SELECT 1 FROM photos WHERE category_id = ? AND image_url = ?)`,
+        args: [
+          cid, "《영가문화》 제1집 표지", "《영가회 40년사》 34쪽",
+          "/archive-photos/gallery/1982/1982-0325-munhwa1/02.webp", "1982-03-25",
+          cid, "/archive-photos/gallery/1982/1982-0325-munhwa1/02.webp",
+        ],
+      });
+    }
+    const url2 = "/archive-photos/gallery/1998/1998-0710-munhwa2/01.webp";
+    await client.execute({
+      sql: `INSERT OR IGNORE INTO photo_categories (name, slug, description, cover_url, position, year, event_date, hidden)
+            VALUES (?, 'ev-1998-0710-munhwa2', ?, ?, 0, 1998, '1998-07-10', 0)`,
+      args: [
+        "7월 10일 《영가문화》 제2집 〈그 단새 스무해가〉 발간",
+        "창립 21주년 — 영가회(회장 김해길) · 《영가회 40년사》",
+        url2,
+      ],
+    });
+    await client.execute({
+      sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+            SELECT id, ?, ?, ?, '1998-07-10', 0, 'public' FROM photo_categories
+             WHERE slug = 'ev-1998-0710-munhwa2'
+               AND NOT EXISTS (SELECT 1 FROM photos p WHERE p.image_url = ?)`,
+      args: [
+        "《영가문화》 제2집 〈그 단새 스무해가〉 표지 — 永嘉會 創立21周年 紀念",
+        "《영가회 40년사》 44쪽",
+        url2,
+        url2,
+      ],
+    });
+    await markMigration(client, "gallery-1dae-40y-2026-12-02-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행

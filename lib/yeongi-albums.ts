@@ -15,6 +15,10 @@ import { listAlbums, listPhotosByCategory } from "./gallery-db";
  * 짝짓기 근거: 자료/연혁사진/연혁-사진-짝짓기표.md
  */
 const YEONGI_ALBUMS: Record<string, { main?: string; albums: string[] }> = {
+  // 1대 김해길 회장 (1977.3.26 ~ 1998.10.23) — 40년사 1대 장의 영가문화 제1·2집
+  "1st-hgkim-01": {
+    albums: ["ev-1982-0325-munhwa1", "ev-1998-0710-munhwa2"],
+  },
   // 2대 류목기 회장 (1998.10.24 ~ 2002.12.31) — main: 1998.10.24 임시총회에서 선임
   "2dae-hoejang-sidae": {
     main: "ev-1998-1024-imsi",
