@@ -32,6 +32,9 @@ export default function SangsaengPage() {
             회원과 회원 기업이 겪는 어려움을 회 차원에서 돕기 위해 둔
             기구입니다. 2026년 3월 4일 1차 정기 이사회에서 구성을 의결했습니다.
           </p>
+          <p className="mt-6 text-sm text-[var(--color-ink-mute)]">
+            편성표 기준일 · {SANGSAENG_BASE_DATE}
+          </p>
         </div>
       </section>
 
