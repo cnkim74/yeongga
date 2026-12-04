@@ -141,10 +141,6 @@ export default function SangsaengPage() {
             </div>
           ))}
 
-          <p className="text-sm leading-relaxed text-[var(--color-ink-mute)]">
-            편집 메모 — 편성표 원문의 &lsquo;화혜&rsquo;는 화훼로,
-            &lsquo;개스&rsquo;는 가스로 읽었습니다.
-          </p>
         </div>
       </section>
     </>
