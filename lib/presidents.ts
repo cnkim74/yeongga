@@ -25,7 +25,8 @@ export type President = {
   late?: boolean;
   // 액자 사진 — public/presidents/NN.jpg (3:4, 480×640).
   // 1~8대는 《영가회 회원수첩》 역대회장 면(8~10쪽)의 이름 붙은 증명사진,
-  // 9대는 사무국이 준 공식 사진(public/brand/president-9dae.jpg)을 잘라 썼다.
+  // 9대는 2026-12-09 사용자가 준 새 증명사진(원본 자료/회장사진/)으로 교체 — 09.jpg(3:4)와
+  // 인사말용 public/brand/president-9dae.jpg(정사각)를 같은 원본에서 잘랐다. 이전 사진은 자료/회장사진/9대_이전/.
   photo?: string;
 };
 
