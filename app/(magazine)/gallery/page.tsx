@@ -65,7 +65,11 @@ export default async function GalleryPage({
       years: groupAlbumsByYear(g.albums),
       photo_count: g.albums.reduce((n, al) => n + al.photo_count, 0),
     }));
-  // 회장기에 들지 못한 앨범(날짜가 없는 것)은 따로 두지 않는다 — 정리 대상
+  // 회장기에 들지 못한 앨범(날짜가 없는 것)은 따로 두지 않는다 — 정리 대상.
+  // 다만 책에 날짜가 없어 일부러 모아 둔 앨범(slug 가 ev-undated- 로 시작)은 맨 아래 〈날짜 미상〉 칸에 보인다.
+  const undated = shown.filter(
+    (al) => al.slug.startsWith("ev-undated-") && !al.event_date && !al.year
+  );
 
   return (
     <>
@@ -207,45 +211,7 @@ export default async function GalleryPage({
                               </div>
                           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                             {g.albums.map((al) => (
-                              <Link
-                                key={al.id}
-                                href={`/gallery?category=${al.slug}`}
-                                className="group flex flex-col rounded-2xl border border-[var(--color-rule)] overflow-hidden bg-white hover:shadow-lg transition-shadow"
-                              >
-                                <div className="relative aspect-[4/3] bg-[var(--color-bg-soft)] overflow-hidden">
-                                  {al.cover ? (
-                                    // eslint-disable-next-line @next/next/no-img-element
-                                    <img
-                                      src={al.cover}
-                                      alt={al.name}
-                                      loading="lazy"
-                                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
-                                    />
-                                  ) : (
-                                    <div className="w-full h-full flex items-center justify-center text-4xl text-[var(--color-ink-mute)]">
-                                      🖼️
-                                    </div>
-                                  )}
-                                  <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/55 text-white text-xs">
-                                    사진 {al.photo_count}
-                                  </span>
-                                </div>
-                                <div className="flex flex-col flex-1 p-4">
-                                  {al.event_date && (
-                                    <div className="text-xs text-[var(--color-ink-mute)] mb-1">
-                                      {al.event_date.replace(/-/g, ".")}
-                                    </div>
-                                  )}
-                                  <h3 className="display-md text-lg mb-1 group-hover:text-[var(--color-accent)] transition-colors">
-                                    {al.name}
-                                  </h3>
-                                  {al.description && (
-                                    <p className="text-sm text-[var(--color-ink-soft)] line-clamp-2">
-                                      {al.description}
-                                    </p>
-                                  )}
-                                </div>
-                              </Link>
+                              <AlbumCard key={al.id} al={al} />
                             ))}
                           </div>
                             </div>
@@ -254,6 +220,24 @@ export default async function GalleryPage({
                       </section>
                     );
                   })}
+                  {undated.length > 0 && (
+                    <section id="undated" className="scroll-mt-28">
+                      <div className="mb-8 flex items-end gap-5 border-b-2 border-[var(--color-ink)] pb-4">
+                        <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1">
+                          <h2 className="display-md text-2xl sm:text-3xl">날짜 미상</h2>
+                          <span className="text-[var(--color-ink-mute)]">책에 날짜가 없어 회장기에 넣지 못한 사진</span>
+                          <span className="ml-auto text-sm text-[var(--color-ink-mute)]">
+                            앨범 {undated.length} · 사진 {undated.reduce((n, al) => n + al.photo_count, 0)}
+                          </span>
+                        </div>
+                      </div>
+                      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                        {undated.map((al) => (
+                          <AlbumCard key={al.id} al={al} />
+                        ))}
+                      </div>
+                    </section>
+                  )}
                 </div>
               )}
             </>
@@ -261,5 +245,50 @@ export default async function GalleryPage({
         </div>
       </section>
     </>
+  );
+}
+
+type AlbumRow = Awaited<ReturnType<typeof listAlbums>>[number];
+
+function AlbumCard({ al }: { al: AlbumRow }) {
+  return (
+    <Link
+      href={`/gallery?category=${al.slug}`}
+      className="group flex flex-col rounded-2xl border border-[var(--color-rule)] overflow-hidden bg-white hover:shadow-lg transition-shadow"
+    >
+      <div className="relative aspect-[4/3] bg-[var(--color-bg-soft)] overflow-hidden">
+        {al.cover ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={al.cover}
+            alt={al.name}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center text-4xl text-[var(--color-ink-mute)]">
+            🖼️
+          </div>
+        )}
+        <span className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/55 text-white text-xs">
+          사진 {al.photo_count}
+        </span>
+      </div>
+      <div className="flex flex-col flex-1 p-4">
+        {al.event_date && (
+          <div className="text-xs text-[var(--color-ink-mute)] mb-1">
+            {al.event_date.replace(/-/g, ".")}
+          </div>
+        )}
+        <h3 className="display-md text-lg mb-1 group-hover:text-[var(--color-accent)] transition-colors">
+          {al.name}
+        </h3>
+        {al.description && (
+          <p className="text-sm text-[var(--color-ink-soft)] line-clamp-2">
+            {al.description}
+          </p>
+        )}
+      </div>
+    </Link>
   );
 }

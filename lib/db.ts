@@ -6300,6 +6300,63 @@ async function init(client: Client) {
     await markMigration(client, "isahoe-4cha-2026-v1");
   }
 
+  // 《영가회 40년사》 화보(476~507쪽, eBook 13 〈사진으로 보는 영가〉)에서 갤러리에 빠져 있던
+  // 사진 40장 — 기존 앨범 8곳에 12장 보태고, 새 앨범 8개(28장). 날짜·캡션이 없는 사진은
+  // ev-undated-40y-hwabo 한 앨범에 모아 갤러리 맨 아래 〈날짜 미상〉 칸에 보인다.
+  // 같은 image_url 이 이미 있으면 건너뛴다(재실행 안전).
+  if (!(await hasMigration(client, "gallery-40y-hwabo-missing-2026-12-19-v1"))) {
+    const gfile = path.join(process.cwd(), "content", "gallery", "events.json");
+    if (fs.existsSync(gfile)) {
+      type Ev = {
+        slug: string; year: number | null; event_date: string | null; name: string;
+        description: string; source: string;
+        photos: { url: string; title: string; source: string }[];
+      };
+      const slugs = new Set([
+        "ev-2003-0415-chukha", "ev-2008-0109-sinnyeon", "ev-2009-0620-china", "ev-2010-sinnyeon",
+        "ev-2012-sinnyeon", "ev-2015-0109-sinnyeon", "ev-2015-0917-imsi",
+        "ev-2003-1215-bokjuhoe", "ev-2008-1125-uljin", "ev-2009-cheongnamdae", "ev-2009-9gaegyo",
+        "ev-2014-0417-junggyeong", "ev-2016-hyangwoohoe", "ev-2018-1027-9gaegyo", "ev-undated-40y-hwabo",
+      ]);
+      const evs = (JSON.parse(fs.readFileSync(gfile, "utf8")) as Ev[]).filter((x) => slugs.has(x.slug));
+      for (const e of evs) {
+        const desc = [e.description, e.source].filter(Boolean).join(" · ");
+        await client.execute({
+          sql: `INSERT OR IGNORE INTO photo_categories (name, slug, description, cover_url, position, year, event_date, hidden)
+                VALUES (?, ?, ?, ?, 0, ?, ?, 0)`,
+          args: [e.name, e.slug, desc, e.photos[0]?.url ?? null, e.year, e.event_date],
+        });
+        const found = await client.execute({ sql: "SELECT id FROM photo_categories WHERE slug = ?", args: [e.slug] });
+        if (found.rows.length === 0) continue;
+        const cid = Number((found.rows[0] as unknown as { id: number }).id);
+        const have = await client.execute({
+          sql: "SELECT image_url, position FROM photos WHERE category_id = ?",
+          args: [cid],
+        });
+        const urls = new Set(have.rows.map((r) => String((r as unknown as { image_url: string }).image_url)));
+        let pos = have.rows.reduce(
+          (m, r) => Math.max(m, Number((r as unknown as { position: number }).position ?? 0)),
+          -1
+        );
+        const add = e.photos.filter((ph) => !urls.has(ph.url));
+        if (add.length === 0) continue;
+        await client.batch(
+          add.map((ph) => ({
+            sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+                  VALUES (?, ?, ?, ?, ?, ?, 'public')`,
+            args: [cid, ph.title, ph.source, ph.url, e.event_date ?? (e.year != null ? String(e.year) : null), ++pos] as (
+              | string
+              | number
+              | null
+            )[],
+          })),
+          "write"
+        );
+      }
+    }
+    await markMigration(client, "gallery-40y-hwabo-missing-2026-12-19-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
