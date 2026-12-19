@@ -6621,6 +6621,43 @@ async function init(client: Client) {
     await markMigration(client, "board-2027-hoechik-jeonggwan-2026-12-20-v1");
   }
 
+  // 자료실 (2026-12-20 사용자 요청) — 〈2025. 11월 역대회장 간담회 자료〉(posts.id 1)에
+  // 두 차례 간담회 자료가 함께 있어 날짜대로 나누고 제목을 '2026-3차 역대회장간담회' 식으로:
+  //   1차역대회장간담회25.11.22.hwp(첨부 90) → '2025-1차 역대회장간담회' 2025-11-22
+  //   2차역대회장간담회26.6.30.hwp(첨부 91)  → '2026-2차 역대회장간담회' 2026-06-30 (새 글)
+  if (!(await hasMigration(client, "board-split-yeokdae-2026-12-20-v1"))) {
+    const a = await client.execute(
+      "SELECT id, file_name FROM post_attachments WHERE post_id = 1 AND id IN (90, 91)"
+    );
+    const names = new Map(
+      a.rows.map((r) => {
+        const row = r as unknown as { id: number; file_name: string };
+        return [Number(row.id), String(row.file_name).normalize("NFC")] as const;
+      })
+    );
+    if ((names.get(90) ?? "").includes("25.11.22") && (names.get(91) ?? "").includes("26.6.30")) {
+      await client.execute(
+        "UPDATE posts SET title = '2025-1차 역대회장간담회', doc_date = '2025-11-22', updated_at = CURRENT_TIMESTAMP WHERE id = 1"
+      );
+      const dup = await client.execute("SELECT id FROM posts WHERE title = '2026-2차 역대회장간담회' LIMIT 1");
+      let pid: number;
+      if (dup.rows.length) {
+        pid = Number((dup.rows[0] as unknown as { id: number }).id);
+      } else {
+        const r = await client.execute(
+          `INSERT INTO posts (kind, title, body, author_id, author_name, pinned, doc_date)
+           SELECT kind, '2026-2차 역대회장간담회', '', author_id, author_name, 0, '2026-06-30' FROM posts WHERE id = 1`
+        );
+        pid = Number(r.lastInsertRowid);
+      }
+      await client.execute({
+        sql: "UPDATE post_attachments SET post_id = ?, position = 0 WHERE id = 91 AND post_id = 1",
+        args: [pid],
+      });
+    }
+    await markMigration(client, "board-split-yeokdae-2026-12-20-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
