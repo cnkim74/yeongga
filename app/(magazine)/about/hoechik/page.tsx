@@ -13,7 +13,7 @@ export const dynamic = "force-static";
 export const metadata = {
   title: "회칙 — 영가회",
   description:
-    "영가회 회칙 전문. 1977년 제정 이후의 개정 이력과 2025년 7월 1일 시행본을 담았습니다.",
+    "영가회 회칙 전문. 1977년 제정 이후의 개정 이력과 2027년 2월 1일 시행본을 담았습니다.",
 };
 
 export default function HoechikPage() {
@@ -29,7 +29,7 @@ export default function HoechikPage() {
           </div>
           <h1 className="display text-5xl sm:text-7xl mb-6">회칙</h1>
           <p className="text-xl sm:text-2xl text-[var(--color-ink-soft)] max-w-2xl leading-relaxed">
-            1977년 창립과 함께 정한 회칙입니다. 지금 시행되는 것은{" "}
+            1977년 창립과 함께 정한 회칙입니다. 가장 최근 것은{" "}
             {current.date} 개정본입니다.
           </p>
         </div>
@@ -112,7 +112,7 @@ export default function HoechikPage() {
                   {h.date}
                   {"current" in h && h.current && (
                     <span className="ml-3 rounded-full bg-[var(--color-accent)] px-2 py-0.5 text-[11px] font-semibold text-white">
-                      현행
+                      최신
                     </span>
                   )}
                 </span>
@@ -128,7 +128,11 @@ export default function HoechikPage() {
               href={HOECHIK_PDF}
               className="underline hover:text-[var(--color-ink)]"
             >
-              원문 PDF 내려받기
+              2025. 7. 1 개정본 PDF 내려받기
+            </Link>
+            {" · "}
+            <Link href="/board" className="underline hover:text-[var(--color-ink)]">
+              2027. 2. 1 개정 원문(hwp)은 자료실 〈27년 회칙과 정관〉
             </Link>
           </p>
         </div>

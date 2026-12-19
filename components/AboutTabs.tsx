@@ -1,10 +1,11 @@
-// 소개 전환 탭 — 회장 인사말 · 역대회장 · 회칙 · 상생지원위원회 · 아카이브 사용방법
+// 소개 전환 탭 — 회장 인사말 · 역대회장 · 회칙 · 정관 · 상생지원위원회 · 아카이브 사용방법
 import Link from "next/link";
 
 const TABS = [
   { key: "greeting", href: "/about/greeting", label: "회장 인사말" },
   { key: "presidents", href: "/about/presidents", label: "역대회장" },
   { key: "hoechik", href: "/about/hoechik", label: "회칙" },
+  { key: "jeonggwan", href: "/about/jeonggwan", label: "정관" },
   { key: "sangsaeng", href: "/about/sangsaeng", label: "상생지원위원회" },
   { key: "about", href: "/about", label: "아카이브 사용방법" },
 ] as const;
@@ -12,7 +13,7 @@ const TABS = [
 export function AboutTabs({
   current,
 }: {
-  current: "about" | "greeting" | "presidents" | "hoechik" | "sangsaeng";
+  current: "about" | "greeting" | "presidents" | "hoechik" | "jeonggwan" | "sangsaeng";
 }) {
   return (
     <nav

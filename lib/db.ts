@@ -6591,6 +6591,36 @@ async function init(client: Client) {
     await markMigration(client, "board-2025-docdates-2026-12-20-v1");
   }
 
+  // 자료실 (2026-12-20 사용자 요청) — 2027. 2. 1 회칙 개정(제14조 ④ 명예의 전당 신설)과
+  // 회칙·정관 원문 hwp 두 개. 사용자가 '두 파일 모두 원본 그대로'를 골랐다.
+  if (!(await hasMigration(client, "board-2027-hoechik-jeonggwan-2026-12-20-v1"))) {
+    const title = "27년 회칙과 정관";
+    const dup = await client.execute({ sql: "SELECT id FROM posts WHERE title = ? LIMIT 1", args: [title] });
+    if (dup.rows.length === 0) {
+      const r = await client.execute({
+        sql: `INSERT INTO posts (kind, title, body, author_id, author_name, pinned, doc_date)
+              VALUES ('material', ?, '', NULL, '관리자', 0, NULL)`,
+        args: [title],
+      });
+      const pid = Number(r.lastInsertRowid);
+      const FILES: [file: string, name: string][] = [
+        ["2027-hoechik-gaejeong.hwp", "27년회칙개정.hwp"],
+        ["2027-hoechik-jeonggwan.hwp", "27년 회칙과 정관.hwp"],
+      ];
+      for (let i = 0; i < FILES.length; i++) {
+        const [file, name] = FILES[i];
+        const fp = path.join(process.cwd(), "public", "board-files", file);
+        const size = fs.existsSync(fp) ? fs.statSync(fp).size : 0;
+        await client.execute({
+          sql: `INSERT INTO post_attachments (post_id, file_url, file_name, file_size, mime, position)
+                VALUES (?, ?, ?, ?, 'application/x-hwp', ?)`,
+          args: [pid, `/board-files/${file}`, name, size, i],
+        });
+      }
+    }
+    await markMigration(client, "board-2027-hoechik-jeonggwan-2026-12-20-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
