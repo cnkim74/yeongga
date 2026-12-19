@@ -6515,6 +6515,34 @@ async function init(client: Client) {
     await markMigration(client, "board-merge-forum5-2026-12-20-v1");
   }
 
+  // 자료실 (2026-12-20 사용자 요청) — 목록 2번 〈2024년 정기총회〉(posts.id 16)와
+  // 3번 〈24년도(1217) 이사회 자료〉(posts.id 7)를 합친다. 제목은 사용자가 고른
+  // '2024년 정기총회·이사회 자료'. 7번 첨부를 16번 뒤로 옮기고 빈 7번 글만 지운다(파일은 그대로).
+  if (!(await hasMigration(client, "board-merge-2024-2026-12-20-v1"))) {
+    const a = await client.execute("SELECT title FROM posts WHERE id = 7");
+    const b = await client.execute("SELECT title FROM posts WHERE id = 16");
+    const t7 = a.rows.length ? String((a.rows[0] as unknown as { title: string }).title).normalize("NFC") : "";
+    const t16 = b.rows.length ? String((b.rows[0] as unknown as { title: string }).title).normalize("NFC") : "";
+    if (t7.includes("1217") && t16.includes("2024년 정기총회")) {
+      const mx = await client.execute(
+        "SELECT COALESCE(MAX(position), -1) AS m FROM post_attachments WHERE post_id = 16"
+      );
+      const base = Number((mx.rows[0] as unknown as { m: number }).m) + 1;
+      await client.execute({
+        sql: "UPDATE post_attachments SET post_id = 16, position = ? + position WHERE post_id = 7",
+        args: [base],
+      });
+      await client.execute(
+        "UPDATE posts SET title = '2024년 정기총회·이사회 자료', updated_at = CURRENT_TIMESTAMP WHERE id = 16"
+      );
+      const left = await client.execute("SELECT COUNT(*) AS n FROM post_attachments WHERE post_id = 7");
+      if (Number((left.rows[0] as unknown as { n: number }).n) === 0) {
+        await client.execute("DELETE FROM posts WHERE id = 7");
+      }
+    }
+    await markMigration(client, "board-merge-2024-2026-12-20-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
