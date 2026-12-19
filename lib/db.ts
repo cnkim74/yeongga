@@ -6569,6 +6569,28 @@ async function init(client: Client) {
     await markMigration(client, "board-2025-isahoe1-unyeong3-2026-12-20-v1");
   }
 
+  // 자료실 날짜순 (2026-12-20 사용자 요청) — 연도만 읽히던 2025년 회의 자료에 첨부 hwp
+  // 첫 쪽의 회의 날짜를 자료 날짜로 넣는다. 날짜가 이미 있으면 두다.
+  if (!(await hasMigration(client, "board-2025-docdates-2026-12-20-v1"))) {
+    const DATES: [id: number, titleHas: string, date: string][] = [
+      [9, "2차", "2025-05-28"], // 2025-2차 운영협의회 25.5.28(수)
+      [10, "2차", "2025-06-18"], // 2025-2차 이사회 25.6.18(수)
+      [12, "3차", "2025-09-01"], // 2025년 3차 이사회 25.9.1(월)
+      [14, "4차", "2025-11-03"], // 2025년 4차 운영협의회 25.11.3(월)
+      [13, "4차", "2025-12-03"], // 2025년 4차 정기 이사회 25.12.3(수)
+    ];
+    for (const [id, has, date] of DATES) {
+      const r = await client.execute({ sql: "SELECT title, doc_date FROM posts WHERE id = ?", args: [id] });
+      if (!r.rows.length) continue;
+      const row = r.rows[0] as unknown as { title: string; doc_date: string | null };
+      const t = String(row.title).normalize("NFC");
+      if (!t.includes("2025") || !t.includes(has)) continue;
+      if (row.doc_date && String(row.doc_date).trim().length > 4) continue;
+      await client.execute({ sql: "UPDATE posts SET doc_date = ? WHERE id = ?", args: [date, id] });
+    }
+    await markMigration(client, "board-2025-docdates-2026-12-20-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
