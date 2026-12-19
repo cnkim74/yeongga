@@ -215,7 +215,8 @@ export default async function AwardsPage() {
             기린 축하패입니다.
           </SectionHead>
           <ul className="divide-y divide-[var(--color-rule)]">
-            {MERIT_ROWS.map((m) => (
+            {/* 최근 것이 맨 위 (2026-12-19 사용자 요청) — 데이터는 오래된 순으로 둔다 */}
+            {[...MERIT_ROWS].reverse().map((m) => (
               <li key={m.date} className="py-6 grid md:grid-cols-12 gap-3 md:gap-6">
                 <div className="md:col-span-3">
                   <div className="font-serif text-base tabular-nums">{m.date}</div>
