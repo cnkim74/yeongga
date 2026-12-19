@@ -6474,6 +6474,21 @@ async function init(client: Client) {
     await markMigration(client, "gallery-era2-40y-hwabo-2026-12-19-v2");
   }
 
+  // 연혁 9대 박대섭 회장 글 〈박대섭 회장은〉 (2026-12-19 사용자 요청):
+  // '예비역 소장(국방부 차관보)' → '국방부 차관보(예비역 소장)', 세종대 '재임' → '역임'.
+  if (!(await hasMigration(client, "yeongi-9dae-bio-order-2026-12-19-v1"))) {
+    await client.execute({
+      sql: `UPDATE articles SET body = REPLACE(body, ?, ?), updated_at = CURRENT_TIMESTAMP
+            WHERE chapter = 'yeongi' AND slug = '9dae-chuim' AND instr(body, ?) > 0`,
+      args: [
+        "예비역 소장(국방부 차관보)를 거쳐 세종대 교수로 재임하면서",
+        "국방부 차관보(예비역 소장)를 거쳐 세종대 교수로 역임하면서",
+        "예비역 소장(국방부 차관보)를 거쳐 세종대 교수로 재임하면서",
+      ],
+    });
+    await markMigration(client, "yeongi-9dae-bio-order-2026-12-19-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
