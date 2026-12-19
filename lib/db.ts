@@ -6387,6 +6387,26 @@ async function init(client: Client) {
     await markMigration(client, "gallery-era1-40y-hwabo-2026-12-19-v1");
   }
 
+  // 사용자 요청(2026-12-19): 477쪽 〈홍가네 한우 설곰탕〉 앞 단체사진도 초대(1대) 회장 목록으로.
+  if (!(await hasMigration(client, "gallery-era1-40y-hwabo-2026-12-19-v2"))) {
+    const found = await client.execute("SELECT id FROM photo_categories WHERE slug = 'ev-era1-40y-hwabo'");
+    if (found.rows.length > 0) {
+      const cid = Number((found.rows[0] as unknown as { id: number }).id);
+      await client.execute({
+        sql: "UPDATE photos SET category_id = ?, position = 3 WHERE image_url = ?",
+        args: [cid, "/archive-photos/gallery/undated/40y-hwabo/04.webp"],
+      });
+      await client.execute({
+        sql: "UPDATE photo_categories SET description = ? WHERE id = ?",
+        args: [
+          "책에 날짜가 없는 사진 · 편집실 판단으로 제1대 회장 시기에 둠 · 《영가회 40년사》 화보 477·479·484쪽",
+          cid,
+        ],
+      });
+    }
+    await markMigration(client, "gallery-era1-40y-hwabo-2026-12-19-v2");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
