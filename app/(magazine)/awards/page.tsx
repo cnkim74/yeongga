@@ -192,7 +192,7 @@ export default async function AwardsPage() {
             단체에 드립니다. 40년사 안에서도 회차 번호가 지면마다 달라, 시상한
             날짜로 적었습니다.
           </SectionHead>
-          <AwardTable rows={CULTURE_ROWS} />
+          <AwardTable rows={[...CULTURE_ROWS].reverse()} />
         </div>
       </section>
 
@@ -203,7 +203,7 @@ export default async function AwardsPage() {
             2022년 11월 11일 이사회에서 처음 두었습니다. 봉사 부문은 안동시의
             추천을 받아 영가문화상과 함께 정기총회에서 시상합니다.
           </SectionHead>
-          <AwardTable rows={GOOD_ROWS} />
+          <AwardTable rows={[...GOOD_ROWS].reverse()} />
         </div>
       </section>
 
