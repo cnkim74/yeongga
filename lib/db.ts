@@ -6407,6 +6407,41 @@ async function init(client: Client) {
     await markMigration(client, "gallery-era1-40y-hwabo-2026-12-19-v2");
   }
 
+  // 사용자 요청(2026-12-19): 477쪽 〈홍가네 한우 설곰탕〉 단체사진과 478쪽 2장은 2대 류목기 회장 목록으로.
+  // 새 앨범 ev-era2-40y-hwabo 로 사진 행을 옮기고, 1대 앨범 설명에서 477쪽을 뺀다.
+  if (!(await hasMigration(client, "gallery-era2-40y-hwabo-2026-12-19-v1"))) {
+    const urls = [
+      "/archive-photos/gallery/undated/40y-hwabo/04.webp",
+      "/archive-photos/gallery/undated/40y-hwabo/05.webp",
+      "/archive-photos/gallery/undated/40y-hwabo/06.webp",
+    ];
+    await client.execute({
+      sql: `INSERT OR IGNORE INTO photo_categories (name, slug, description, cover_url, position, year, event_date, hidden)
+            VALUES (?, 'ev-era2-40y-hwabo', ?, ?, 0, NULL, NULL, 0)`,
+      args: [
+        "제2대 류목기 회장 시기 사진 — 연도 미상",
+        "책에 날짜가 없는 사진 · 편집실 판단으로 제2대 회장 시기에 둠 · 《영가회 40년사》 화보 477·478쪽",
+        urls[0],
+      ],
+    });
+    const found = await client.execute("SELECT id FROM photo_categories WHERE slug = 'ev-era2-40y-hwabo'");
+    if (found.rows.length > 0) {
+      const cid = Number((found.rows[0] as unknown as { id: number }).id);
+      await client.batch(
+        urls.map((u, pos) => ({
+          sql: "UPDATE photos SET category_id = ?, position = ? WHERE image_url = ?",
+          args: [cid, pos, u],
+        })),
+        "write"
+      );
+    }
+    await client.execute({
+      sql: "UPDATE photo_categories SET description = ? WHERE slug = 'ev-era1-40y-hwabo'",
+      args: ["책에 날짜가 없는 사진 · 편집실 판단으로 제1대 회장 시기에 둠 · 《영가회 40년사》 화보 479·484쪽"],
+    });
+    await markMigration(client, "gallery-era2-40y-hwabo-2026-12-19-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행

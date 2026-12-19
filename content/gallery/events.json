@@ -1315,12 +1315,37 @@
   ]
  },
  {
+  "slug": "ev-era2-40y-hwabo",
+  "year": null,
+  "event_date": null,
+  "name": "제2대 류목기 회장 시기 사진 — 연도 미상",
+  "description": "책에 날짜가 없는 사진 · 편집실 판단으로 제2대 회장 시기에 둠",
+  "source": "《영가회 40년사》 화보 477·478쪽",
+  "photos": [
+   {
+    "url": "/archive-photos/gallery/undated/40y-hwabo/04.webp",
+    "title": "화보 477쪽 (2) — 사진 속 간판 〈홍가네 한우 설곰탕〉",
+    "source": "《영가회 40년사》 477쪽 · 책에 캡션 없음"
+   },
+   {
+    "url": "/archive-photos/gallery/undated/40y-hwabo/05.webp",
+    "title": "화보 478쪽 (1)",
+    "source": "《영가회 40년사》 478쪽 · 책에 캡션 없음"
+   },
+   {
+    "url": "/archive-photos/gallery/undated/40y-hwabo/06.webp",
+    "title": "화보 478쪽 (2)",
+    "source": "《영가회 40년사》 478쪽 · 책에 캡션 없음"
+   }
+  ]
+ },
+ {
   "slug": "ev-era1-40y-hwabo",
   "year": null,
   "event_date": null,
   "name": "제1대 김해길 회장 시기 사진 — 연도 미상",
   "description": "책에 날짜가 없는 사진 · 편집실 판단으로 제1대 회장 시기에 둠",
-  "source": "《영가회 40년사》 화보 477·479·484쪽",
+  "source": "《영가회 40년사》 화보 479·484쪽",
   "photos": [
    {
     "url": "/archive-photos/gallery/undated/40y-hwabo/07.webp",
@@ -1336,11 +1361,6 @@
     "url": "/archive-photos/gallery/undated/40y-hwabo/09.webp",
     "title": "그단새 20년이 흘렀습니다. (2)",
     "source": "《영가회 40년사》 484쪽"
-   },
-   {
-    "url": "/archive-photos/gallery/undated/40y-hwabo/04.webp",
-    "title": "화보 477쪽 (2) — 사진 속 간판 〈홍가네 한우 설곰탕〉",
-    "source": "《영가회 40년사》 477쪽 · 책에 캡션 없음"
    }
   ]
  },
@@ -1366,16 +1386,6 @@
     "url": "/archive-photos/gallery/undated/40y-hwabo/03.webp",
     "title": "화보 477쪽 (1)",
     "source": "《영가회 40년사》 477쪽 · 책에 캡션 없음"
-   },
-   {
-    "url": "/archive-photos/gallery/undated/40y-hwabo/05.webp",
-    "title": "화보 478쪽 (1)",
-    "source": "《영가회 40년사》 478쪽 · 책에 캡션 없음"
-   },
-   {
-    "url": "/archive-photos/gallery/undated/40y-hwabo/06.webp",
-    "title": "화보 478쪽 (2)",
-    "source": "《영가회 40년사》 478쪽 · 책에 캡션 없음"
    },
    {
     "url": "/archive-photos/gallery/undated/40y-hwabo/10.webp",
