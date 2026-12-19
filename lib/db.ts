@@ -6442,6 +6442,38 @@ async function init(client: Client) {
     await markMigration(client, "gallery-era2-40y-hwabo-2026-12-19-v1");
   }
 
+  // 사용자 요청(2026-12-19): 476쪽 2장·477쪽 (1)도 2대 류목기 회장 목록으로. 2대 앨범은 476~478쪽 6장.
+  // 날짜 미상 앨범의 표지(01.webp)가 옮겨 가므로 표지를 남은 사진(489쪽)으로 바꾼다.
+  if (!(await hasMigration(client, "gallery-era2-40y-hwabo-2026-12-19-v2"))) {
+    const found = await client.execute("SELECT id FROM photo_categories WHERE slug = 'ev-era2-40y-hwabo'");
+    if (found.rows.length > 0) {
+      const cid = Number((found.rows[0] as unknown as { id: number }).id);
+      const order = ["01", "02", "03", "04", "05", "06"];
+      await client.batch(
+        [
+          ...order.map((n, pos) => ({
+            sql: "UPDATE photos SET category_id = ?, position = ? WHERE image_url = ?",
+            args: [cid, pos, `/archive-photos/gallery/undated/40y-hwabo/${n}.webp`] as (string | number)[],
+          })),
+          {
+            sql: "UPDATE photo_categories SET cover_url = ?, description = ? WHERE id = ?",
+            args: [
+              "/archive-photos/gallery/undated/40y-hwabo/01.webp",
+              "책에 날짜가 없는 사진 · 편집실 판단으로 제2대 회장 시기에 둠 · 《영가회 40년사》 화보 476~478쪽",
+              cid,
+            ],
+          },
+          {
+            sql: "UPDATE photo_categories SET cover_url = ? WHERE slug = 'ev-undated-40y-hwabo'",
+            args: ["/archive-photos/gallery/undated/40y-hwabo/10.webp"],
+          },
+        ],
+        "write"
+      );
+    }
+    await markMigration(client, "gallery-era2-40y-hwabo-2026-12-19-v2");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행

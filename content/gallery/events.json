@@ -1320,8 +1320,23 @@
   "event_date": null,
   "name": "제2대 류목기 회장 시기 사진 — 연도 미상",
   "description": "책에 날짜가 없는 사진 · 편집실 판단으로 제2대 회장 시기에 둠",
-  "source": "《영가회 40년사》 화보 477·478쪽",
+  "source": "《영가회 40년사》 화보 476~478쪽",
   "photos": [
+   {
+    "url": "/archive-photos/gallery/undated/40y-hwabo/01.webp",
+    "title": "화보 476쪽 (1) — 사진 속 현수막 〈본부석〉",
+    "source": "《영가회 40년사》 476쪽 · 책에 캡션 없음"
+   },
+   {
+    "url": "/archive-photos/gallery/undated/40y-hwabo/02.webp",
+    "title": "화보 476쪽 (2)",
+    "source": "《영가회 40년사》 476쪽 · 책에 캡션 없음"
+   },
+   {
+    "url": "/archive-photos/gallery/undated/40y-hwabo/03.webp",
+    "title": "화보 477쪽 (1)",
+    "source": "《영가회 40년사》 477쪽 · 책에 캡션 없음"
+   },
    {
     "url": "/archive-photos/gallery/undated/40y-hwabo/04.webp",
     "title": "화보 477쪽 (2) — 사진 속 간판 〈홍가네 한우 설곰탕〉",
@@ -1372,21 +1387,6 @@
   "description": "책에 날짜·캡션이 없어 회장기에 넣지 못한 사진 · 날짜가 확인되면 해당 행사로 옮깁니다",
   "source": "《영가회 40년사》",
   "photos": [
-   {
-    "url": "/archive-photos/gallery/undated/40y-hwabo/01.webp",
-    "title": "화보 476쪽 (1) — 사진 속 현수막 〈본부석〉",
-    "source": "《영가회 40년사》 476쪽 · 책에 캡션 없음"
-   },
-   {
-    "url": "/archive-photos/gallery/undated/40y-hwabo/02.webp",
-    "title": "화보 476쪽 (2)",
-    "source": "《영가회 40년사》 476쪽 · 책에 캡션 없음"
-   },
-   {
-    "url": "/archive-photos/gallery/undated/40y-hwabo/03.webp",
-    "title": "화보 477쪽 (1)",
-    "source": "《영가회 40년사》 477쪽 · 책에 캡션 없음"
-   },
    {
     "url": "/archive-photos/gallery/undated/40y-hwabo/10.webp",
     "title": "화보 489쪽 (1)",
