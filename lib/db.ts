@@ -6543,6 +6543,32 @@ async function init(client: Client) {
     await markMigration(client, "board-merge-2024-2026-12-20-v1");
   }
 
+  // 자료실 (2026-12-20 사용자 요청) — 2025년 1차 이사회(3.7)·3차 운영협의회(9.1) 회의 자료.
+  // 사용자가 준 hwp 원본 그대로(사용자가 '원본 그대로 올림'을 골랐다). 자료 날짜로 정렬된다.
+  if (!(await hasMigration(client, "board-2025-isahoe1-unyeong3-2026-12-20-v1"))) {
+    const ITEMS: [title: string, date: string, file: string, name: string][] = [
+      ["2025년 1차 이사회", "2025-03-07", "2025-1-isahoe.hwp", "25-1차이사회.hwp"],
+      ["2025년 3차 운영협의회", "2025-09-01", "2025-3-unyeong-hyeopuihoe.hwp", "25-3차운영협회의.hwp"],
+    ];
+    for (const [title, date, file, name] of ITEMS) {
+      const dup = await client.execute({ sql: "SELECT id FROM posts WHERE title = ? LIMIT 1", args: [title] });
+      if (dup.rows.length) continue;
+      const fp = path.join(process.cwd(), "public", "board-files", file);
+      const size = fs.existsSync(fp) ? fs.statSync(fp).size : 0;
+      const r = await client.execute({
+        sql: `INSERT INTO posts (kind, title, body, author_id, author_name, pinned, doc_date)
+              VALUES ('material', ?, '', NULL, '관리자', 0, ?)`,
+        args: [title, date],
+      });
+      await client.execute({
+        sql: `INSERT INTO post_attachments (post_id, file_url, file_name, file_size, mime, position)
+              VALUES (?, ?, ?, ?, 'application/x-hwp', 0)`,
+        args: [Number(r.lastInsertRowid), `/board-files/${file}`, name, size],
+      });
+    }
+    await markMigration(client, "board-2025-isahoe1-unyeong3-2026-12-20-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
