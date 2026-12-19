@@ -6489,6 +6489,32 @@ async function init(client: Client) {
     await markMigration(client, "yeongi-9dae-bio-order-2026-12-19-v1");
   }
 
+  // 자료실 (2026-12-20 사용자 요청) — 목록 25번 〈제5회 영가포럼 책자〉(posts.id 5)를
+  // 26번 〈제5회 영가포럼(신입회원환영)〉(posts.id 30)에 합친다. 책자 PDF 2개를 30번 글의
+  // 첨부 뒤에 옮기고 빈 5번 글만 지운다(파일은 지우지 않음). 제목이 그대로일 때만.
+  if (!(await hasMigration(client, "board-merge-forum5-2026-12-20-v1"))) {
+    const a = await client.execute("SELECT title FROM posts WHERE id = 5");
+    const b = await client.execute("SELECT title FROM posts WHERE id = 30");
+    const t5 = a.rows.length ? String((a.rows[0] as unknown as { title: string }).title).normalize("NFC") : "";
+    const t30 = b.rows.length ? String((b.rows[0] as unknown as { title: string }).title).normalize("NFC") : "";
+    if (t5.includes("제5회 영가포럼") && t30.includes("제5회 영가포럼")) {
+      const mx = await client.execute(
+        "SELECT COALESCE(MAX(position), -1) AS m FROM post_attachments WHERE post_id = 30"
+      );
+      const base = Number((mx.rows[0] as unknown as { m: number }).m) + 1;
+      await client.execute({
+        sql: `UPDATE post_attachments SET post_id = 30, position = ? + position
+               WHERE post_id = 5`,
+        args: [base],
+      });
+      const left = await client.execute("SELECT COUNT(*) AS n FROM post_attachments WHERE post_id = 5");
+      if (Number((left.rows[0] as unknown as { n: number }).n) === 0) {
+        await client.execute("DELETE FROM posts WHERE id = 5");
+      }
+    }
+    await markMigration(client, "board-merge-forum5-2026-12-20-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
