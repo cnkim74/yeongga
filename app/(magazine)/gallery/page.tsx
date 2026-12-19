@@ -54,6 +54,9 @@ export default async function GalleryPage({
   const eraGroups = ERAS.map((era) => ({
     era,
     albums: shown.filter((al) => {
+      // 날짜가 없어도 편집실이 회장기를 정해 둔 앨범(slug 가 ev-era<대>- 로 시작)은 그 회장기에 둔다
+      const m = /^ev-era(\d)-/.exec(al.slug);
+      if (m && !al.event_date && !al.year) return Number(m[1]) === era.dae;
       const d = al.event_date ?? (al.year ? `${al.year}-07-01` : null);
       return d ? eraOfDate(d)?.dae === era.dae : false;
     }),
@@ -203,7 +206,7 @@ export default async function GalleryPage({
                             <div key={g.year ?? "etc"}>
                               <div className="flex items-baseline gap-3 mb-4">
                                 <h3 className="text-xl font-semibold text-[var(--color-ink)]">
-                                  {g.year ? `${g.year}년` : "연도 미정"}
+                                  {g.year ? `${g.year}년` : "연도 미상"}
                                 </h3>
                                 <span className="text-sm text-[var(--color-ink-mute)]">
                                   앨범 {g.albums.length} · 사진 {g.photo_count}
