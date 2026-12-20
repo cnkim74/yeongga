@@ -6696,6 +6696,18 @@ async function init(client: Client) {
     await markMigration(client, "gallery-2026-0928-siyeon-v1");
   }
 
+  // 행사 〈2026년 4차 이사회〉 시연 표의 '9월 28일'에 그날 앨범 링크 (2026-12-20 사용자 요청)
+  if (!(await hasMigration(client, "moim-isahoe4-0928-link-2026-12-20-v1"))) {
+    const from = "| 4차 | 9월 28일 | 대륙아주 회의실 | 전·현 집행부 |";
+    const to = "| 4차 | [9월 28일](/gallery?category=ev-2026-0928-siyeon) | 대륙아주 회의실 | 전·현 집행부 |";
+    await client.execute({
+      sql: `UPDATE articles SET body = REPLACE(body, ?, ?), updated_at = CURRENT_TIMESTAMP
+            WHERE chapter = 'moim' AND slug = '9dae-2026-isahoe-4cha' AND instr(body, ?) > 0`,
+      args: [from, to, from],
+    });
+    await markMigration(client, "moim-isahoe4-0928-link-2026-12-20-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
