@@ -6707,6 +6707,17 @@ async function init(client: Client) {
     });
     await markMigration(client, "moim-isahoe4-0928-link-2026-12-20-v1");
   }
+  // v1 은 마크다운 표 줄을 찾았는데, 이 글의 본문은 HTML 로 저장돼 있어 맞지 않았다.
+  if (!(await hasMigration(client, "moim-isahoe4-0928-link-2026-12-20-v2"))) {
+    const from = "<td>9월 28일</td>";
+    const to = '<td><a href="/gallery?category=ev-2026-0928-siyeon">9월 28일</a></td>';
+    await client.execute({
+      sql: `UPDATE articles SET body = REPLACE(body, ?, ?), updated_at = CURRENT_TIMESTAMP
+            WHERE chapter = 'moim' AND slug = '9dae-2026-isahoe-4cha' AND instr(body, ?) > 0`,
+      args: [from, to, from],
+    });
+    await markMigration(client, "moim-isahoe4-0928-link-2026-12-20-v2");
+  }
 
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
