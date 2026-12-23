@@ -32,11 +32,12 @@ export const listEbooks = unstable_cache(
   async (): Promise<Ebook[]> => {
     const db = await getDb();
     const res = await db.execute(
-      "SELECT * FROM ebooks ORDER BY position ASC, id ASC"
+      // 최신 자료가 맨 앞 — 순서 번호가 큰 것부터 (2026-12-23 사용자 요청)
+      "SELECT * FROM ebooks ORDER BY position DESC, id DESC"
     );
     return res.rows.map((r) => rowToEbook(r as Record<string, unknown>));
   },
-  ["ebooks:list"],
+  ["ebooks:list:v2"],
   { tags: ["ebooks"], revalidate: CACHE_TTL }
 );
 
@@ -83,9 +84,10 @@ export async function createEbook(data: {
   position?: number;
 }): Promise<number> {
   const db = await getDb();
+  // 순서를 비우거나 0 으로 두면 가장 큰 번호 다음을 주어 목록 맨 앞에 오게 한다.
   const res = await db.execute({
     sql: `INSERT INTO ebooks (title, description, pdf_url, cover_url, visibility, position)
-          VALUES (?, ?, ?, ?, ?, ?)`,
+          VALUES (?, ?, ?, ?, ?, COALESCE(NULLIF(?, 0), (SELECT COALESCE(MAX(position), 0) + 1 FROM ebooks)))`,
     args: [
       data.title,
       data.description ?? null,

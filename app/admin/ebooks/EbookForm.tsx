@@ -279,7 +279,7 @@ export function EbookForm({ ebook, onDone }: EbookFormProps) {
       {/* 순서 */}
       <div>
         <label className="block text-sm font-medium text-[var(--color-notion-ink)] mb-1.5">
-          순서 (낮을수록 앞에 표시)
+          순서 (높을수록 앞에 표시 · 새 자료는 0으로 두면 맨 앞)
         </label>
         <input
           name="position"
