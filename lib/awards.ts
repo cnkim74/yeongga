@@ -22,10 +22,10 @@ export type AwardRow = {
   /** 받은 사람·단체 */
   who: string;
   president?: string;
-  /** 출처 지면 */
-  source: string;
-  /** 그 해 시상을 다룬 대표 글 */
-  href: string;
+  /** 출처 지면 — 아직 지면에 실리지 않았으면 비운다 */
+  source?: string;
+  /** 그 해 시상을 다룬 대표 글 — 아직 없으면 비운다 */
+  href?: string;
   more?: AwardLink[];
   note?: string;
 };
@@ -98,7 +98,27 @@ export const CULTURE_ROWS: AwardRow[] = [
     href: "/archive/jachui/hoebo-8-13-2024-munhwasang-seonhaengsang",
     more: [{ label: "2025 정기총회", href: "/archive/moim/9dae-2025-jeonggi-chonghoe" }],
   },
+  // 2026-12-23 사용자 요청 — 받은 분과 시기만 주셨다
+  {
+    date: "2027. 1월",
+    who: "안동청년유도회",
+  },
 ];
+
+/** 영가문화상 제정 취지문 — 40년사 108~109쪽 원문 그대로 (2026-12-23 사용자 요청) */
+export const CULTURE_CHARTER = {
+  title: "영가문화상 제정 취지문",
+  paragraphs: [
+    "안동(安東)은 한국의 고유한 유학(儒學) 사상을 꽃피우고 그 선비를 길러낸 유림(儒林)의 고장이며, 한국의 얼과 문화를 계승 유지한 전통 문화의 고장이며, 수많은 지도자와 일꾼을 길러낸 인재(人才)의 고장이다.",
+    "이 고장을 생(生)과 육(育)과 업(業)으로 연(緣)을 맺은 안동인들이 융화(融和) 단결하여 향토의 전통문화 계승과 발전에 기여하고자 영가회(永嘉會)를 발족한지 어언 30개성상(星霜)을 앞두고 있다.",
+    "이에 영가회는 우리의 소박한 소망을 구체적 실천으로 승화(昇華)할 단계에 이르게 되었으며, 비록 간접적이나마 그 실천의 한 행보(行步)로서 향토의 사회, 교육, 문화, 예술, 언론, 체육 등의 전 분야에 공헌한 사람이나 단체를 치하(致賀)하는 영가문화상(永嘉文化賞)을 제정하여 그 뜻을 기리므로 써 미래와 후세에 이어 더 큰 보람을 창출(創出)하여 향토발전에 이바지 하고자 한다. 이는 안동인의 책무(責務)이자 오늘을 사는 현 세대의 사명(使命)이다",
+    "영가문화상은 어떤 특별한 신분의 상징(象徵)도 아니며, 어떤 전문성의 표상(表象)도 아니며 어떤 특권의 징표(徵表)는 더더욱 아니다.",
+    "이는 오직 그 수고에 대한 위로이며 주변으로 넘치는 분수(噴水)이며 미래를 부탁하는 쓴 약(藥)이다. 오늘 우리가 뿌리는 물줄기가 비록 작기는 하나 서서히 뿌리에 스며들어 튼튼한 가지와 탄탄한 열매를 키우고 맺어줄 것을 바라는 바 그것이 이 상(賞)이 바라는 우리의 간절한 소망(所望)이다.",
+  ],
+  sign: "2005년 11월 15일 영가회",
+  note: "위 취지문은 금창태 회장이 초안하고 이광복 교수가 감수한뒤 영가회 이사회의 추인을 받았다.",
+  source: "40년사 108~109쪽",
+};
 
 /** 영가선행상 — 2022년에 처음 두었다 */
 export const GOOD_ROWS: AwardRow[] = [
@@ -236,7 +256,7 @@ export const AWARD_HISTORY: { when: string; what: string; href?: string }[] = [
   {
     when: "2005.11.15",
     what: "3대 금창태 회장기, 영가문화상 제정 취지문",
-    href: "/archive/yeongi/yeongga-munhwasang-sijak",
+    href: "/awards#chwiji",
   },
   {
     when: "2006 ~ 2016",
@@ -261,7 +281,7 @@ export const AWARD_HISTORY: { when: string; what: string; href?: string }[] = [
 ];
 
 export const RELATED: AwardLink[] = [
-  { label: "영가문화상 제정 — 2005.11.15 취지문", href: "/archive/yeongi/yeongga-munhwasang-sijak" },
+  { label: "영가문화상 제정 — 2005.11.15 취지문", href: "/awards#chwiji" },
   { label: "영가문화상 운영 규정", href: "/archive/jachui/jachui-munhwasang-gyujong" },
   { label: "영가문화상 6회의 자취", href: "/archive/jachui/jachui-munhwasang-jachui" },
   { label: "영가문화상 시상식 사진 모음", href: "/archive/jachui/sajin-munhwasang-mum" },

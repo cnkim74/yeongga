@@ -3,6 +3,7 @@ import Image from "next/image";
 import { getChapterMeta } from "@/lib/chapter-meta-db";
 import {
   CULTURE_ROWS,
+  CULTURE_CHARTER,
   GOOD_ROWS,
   MERIT_ROWS,
   AWARD_HISTORY,
@@ -22,7 +23,7 @@ export const metadata = {
 export const revalidate = 600;
 
 // 가린 장(자취·향)의 글로 가는 링크는 보이지 않게 한다
-const open = (href: string) => !isBlindedHref(href);
+const open = (href?: string): href is string => !!href && !isBlindedHref(href);
 
 const SECTIONS = [
   { id: "munhwa", label: "영가문화상", count: CULTURE_ROWS.length },
@@ -118,7 +119,7 @@ function AwardTable({ rows }: { rows: AwardRow[] }) {
             </div>
             <div className="text-[var(--color-ink)]">{r.who}</div>
             {r.note && <div className="text-xs text-[var(--color-ink-mute)] mt-1">{r.note}</div>}
-            <div className="text-xs text-[var(--color-ink-mute)] mt-2">출처 · {r.source}</div>
+            {r.source && <div className="text-xs text-[var(--color-ink-mute)] mt-2">출처 · {r.source}</div>}
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm">
               {open(r.href) && (
                 <Link href={r.href} className="underline underline-offset-4">기록 보기</Link>
@@ -192,6 +193,24 @@ export default async function AwardsPage() {
             단체에 드립니다. 40년사 안에서도 회차 번호가 지면마다 달라, 시상한
             날짜로 적었습니다.
           </SectionHead>
+          {/* 취지문 전문 (2026-12-23 사용자 요청) — 40년사 원문 그대로 */}
+          <article
+            id="chwiji"
+            className="scroll-mt-28 mb-12 rounded-xl border border-[var(--color-rule)] bg-[var(--color-bg-soft)] px-6 py-8 sm:px-10 sm:py-10"
+          >
+            <h3 className="font-serif text-xl sm:text-2xl mb-6">{CULTURE_CHARTER.title}</h3>
+            <div className="max-w-3xl space-y-4 font-serif text-base sm:text-lg leading-loose text-[var(--color-ink)]">
+              {CULTURE_CHARTER.paragraphs.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+              <p className="pt-2 text-right">{CULTURE_CHARTER.sign}</p>
+            </div>
+            <p className="max-w-3xl mt-6 pt-4 border-t border-[var(--color-rule)] text-sm text-[var(--color-ink-mute)] leading-relaxed">
+              {CULTURE_CHARTER.note}
+              <br />
+              출처 · {CULTURE_CHARTER.source}
+            </p>
+          </article>
           <AwardTable rows={[...CULTURE_ROWS].reverse()} />
         </div>
       </section>
@@ -264,7 +283,7 @@ export default async function AwardsPage() {
           <div className="lg:col-span-4">
             <h2 className="display-md text-2xl sm:text-3xl mb-3">상이 걸어온 길</h2>
             <p className="text-sm text-[var(--color-ink-mute)] leading-relaxed">
-              취지문에 따르면 영가문화상의 대상은 안동지역에 살며 사회발전과
+              시상 개요에 따르면 영가문화상의 대상은 안동지역에 살며 사회발전과
               문화예술 활동에 남모르게 이바지해 온 숨은 인물입니다.
             </p>
           </div>

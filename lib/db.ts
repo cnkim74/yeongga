@@ -6719,6 +6719,47 @@ async function init(client: Client) {
     await markMigration(client, "moim-isahoe4-0928-link-2026-12-20-v2");
   }
 
+  // 행사 글과 갤러리 앨범 (2026-12-23 사용자 요청) — 2014.7.3 '안동역에서' 노래비 제막식.
+  // 사진은 《영가회보》 8-2호 10면에 실린 것.
+  if (!(await hasMigration(client, "noraebi-2014-0703-v1"))) {
+    await syncArticleFromFile(client, "moim", "5dae-2014-andongyeok-noraebi");
+    const gfile = path.join(process.cwd(), "content", "gallery", "events.json");
+    if (fs.existsSync(gfile)) {
+      type Ev = {
+        slug: string; year: number; event_date: string | null; name: string;
+        description: string; source: string;
+        photos: { url: string; title: string; source: string }[];
+      };
+      const e = (JSON.parse(fs.readFileSync(gfile, "utf8")) as Ev[]).find(
+        (x) => x.slug === "ev-2014-0703-noraebi"
+      );
+      if (e) {
+        await client.execute({
+          sql: `INSERT OR IGNORE INTO photo_categories (name, slug, description, cover_url, position, year, event_date, hidden)
+                VALUES (?, ?, ?, ?, 0, ?, ?, 0)`,
+          args: [
+            e.name, e.slug, [e.description, e.source].filter(Boolean).join(" · "),
+            e.photos[0]?.url ?? null, e.year, e.event_date,
+          ],
+        });
+        const found = await client.execute({ sql: "SELECT id FROM photo_categories WHERE slug = ?", args: [e.slug] });
+        const cid = Number((found.rows[0] as unknown as { id: number }).id);
+        const have = await client.execute({ sql: "SELECT COUNT(*) AS n FROM photos WHERE category_id = ?", args: [cid] });
+        if (Number((have.rows[0] as unknown as { n: number }).n) === 0) {
+          await client.batch(
+            e.photos.map((ph, pos) => ({
+              sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+                    VALUES (?, ?, ?, ?, ?, ?, 'public')`,
+              args: [cid, ph.title, ph.source, ph.url, e.event_date ?? String(e.year), pos] as (string | number | null)[],
+            })),
+            "write"
+          );
+        }
+      }
+    }
+    await markMigration(client, "noraebi-2014-0703-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
