@@ -6759,6 +6759,46 @@ async function init(client: Client) {
     }
     await markMigration(client, "noraebi-2014-0703-v1");
   }
+  // 제막식 당일 사진 14장 추가 (2026-12-23 사용자 요청 — 사진 사용 허락을 받았다고 하심).
+  // 앨범에 없는 사진만 넣고, 순서·표지·설명은 events.json 을 따른다.
+  if (!(await hasMigration(client, "noraebi-2014-0703-photos-v2"))) {
+    await syncArticleFromFile(client, "moim", "5dae-2014-andongyeok-noraebi");
+    const gfile = path.join(process.cwd(), "content", "gallery", "events.json");
+    const found = await client.execute("SELECT id FROM photo_categories WHERE slug = 'ev-2014-0703-noraebi'");
+    if (fs.existsSync(gfile) && found.rows.length) {
+      const cid = Number((found.rows[0] as unknown as { id: number }).id);
+      const e = (
+        JSON.parse(fs.readFileSync(gfile, "utf8")) as {
+          slug: string; description: string; source: string;
+          photos: { url: string; title: string; source: string }[];
+        }[]
+      ).find((x) => x.slug === "ev-2014-0703-noraebi");
+      if (e) {
+        const stmts: { sql: string; args: (string | number | null)[] }[] = [
+          {
+            sql: "UPDATE photo_categories SET description = ?, cover_url = ? WHERE id = ?",
+            args: [`${e.description} · ${e.source}`, e.photos[0].url, cid],
+          },
+        ];
+        e.photos.forEach((ph, pos) => {
+          stmts.push(
+            {
+              sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+                    SELECT ?, ?, ?, ?, '2014-07-03', ?, 'public'
+                    WHERE NOT EXISTS (SELECT 1 FROM photos WHERE category_id = ? AND image_url = ?)`,
+              args: [cid, ph.title, ph.source, ph.url, pos, cid, ph.url],
+            },
+            {
+              sql: "UPDATE photos SET position = ? WHERE category_id = ? AND image_url = ?",
+              args: [pos, cid, ph.url],
+            }
+          );
+        });
+        await client.batch(stmts, "write");
+      }
+    }
+    await markMigration(client, "noraebi-2014-0703-photos-v2");
+  }
 
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
