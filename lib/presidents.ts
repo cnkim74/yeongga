@@ -28,6 +28,7 @@ export type President = {
   // 9대는 2026-12-09 사용자가 준 새 증명사진(원본 자료/회장사진/)으로 교체 — 09.jpg(3:4)와
   // 인사말용 public/brand/president-9dae.jpg(정사각)를 같은 원본에서 잘랐다. 이전 사진은 자료/회장사진/9대_이전/.
   // 2026-12-19 "너무 어둡다"는 민원으로 두 사진의 하늘색 배경을 흰색으로 바꿈(사람은 그대로). 바꾸기 전 파일은 자료/회장사진/9대_배경파랑/.
+  // 2026-12-23 "밝은 사진으로" 요청 — 같은 사진의 밝기를 올리고 얼굴의 푸른 기를 줄임. 바꾸기 전 파일은 자료/회장사진/9대_배경흰색_보정전/.
   photo?: string;
 };
 
@@ -40,7 +41,7 @@ export const presidents: President[] = [
   { id: "6dae", dae: 6, name: "김봉구", hanja: "金鳳求", term: "2014~2017", slugPrefix: "6dae-", photo: "/presidents/06.jpg" },
   { id: "7dae", dae: 7, name: "김계동", hanja: "金啓東", term: "2017~2020", slugPrefix: "7dae-", photo: "/presidents/07.jpg" },
   { id: "8dae", dae: 8, name: "문상부", term: "2020~2025", keyword: "문상부", photo: "/presidents/08.jpg" },
-  { id: "9dae", dae: 9, name: "박대섭", term: "2025~현재", keyword: "박대섭", current: true, photo: "/presidents/09.jpg" },
+  { id: "9dae", dae: 9, name: "박대섭", term: "2025~현재", keyword: "박대섭", current: true, photo: "/presidents/09-bright.jpg" },
 ];
 
 export function getPresident(id: string): President | undefined {

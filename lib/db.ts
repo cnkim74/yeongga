@@ -6800,6 +6800,44 @@ async function init(client: Client) {
     await markMigration(client, "noraebi-2014-0703-photos-v2");
   }
 
+  // 행사 글과 갤러리 앨범 (2026-12-23 사용자 요청) — 2020.1.10 정기총회 및 신년하례회,
+  // 안동한지 이영걸 회장 영가문화상. 근거·사진은 사용자가 준 블로그(kyk548.tistory.com/8961263·8961264).
+  if (!(await hasMigration(client, "munhwasang-2020-0110-v1"))) {
+    await syncArticleFromFile(client, "moim", "7dae-2020-sinnyeon-munhwasang");
+    const gfile = path.join(process.cwd(), "content", "gallery", "events.json");
+    if (fs.existsSync(gfile)) {
+      const e = (
+        JSON.parse(fs.readFileSync(gfile, "utf8")) as {
+          slug: string; year: number; event_date: string | null; name: string;
+          description: string; source: string;
+          photos: { url: string; title: string; source: string }[];
+        }[]
+      ).find((x) => x.slug === "ev-2020-0110-munhwasang");
+      if (e) {
+        await client.execute({
+          sql: `INSERT OR IGNORE INTO photo_categories (name, slug, description, cover_url, position, year, event_date, hidden)
+                VALUES (?, ?, ?, ?, 0, ?, ?, 0)`,
+          args: [
+            e.name, e.slug, [e.description, e.source].filter(Boolean).join(" · "),
+            e.photos[0]?.url ?? null, e.year, e.event_date,
+          ],
+        });
+        const found = await client.execute({ sql: "SELECT id FROM photo_categories WHERE slug = ?", args: [e.slug] });
+        const cid = Number((found.rows[0] as unknown as { id: number }).id);
+        await client.batch(
+          e.photos.map((ph, pos) => ({
+            sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+                  SELECT ?, ?, ?, ?, ?, ?, 'public'
+                  WHERE NOT EXISTS (SELECT 1 FROM photos WHERE category_id = ? AND image_url = ?)`,
+            args: [cid, ph.title, ph.source, ph.url, e.event_date ?? String(e.year), pos, cid, ph.url] as (string | number | null)[],
+          })),
+          "write"
+        );
+      }
+    }
+    await markMigration(client, "munhwasang-2020-0110-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
