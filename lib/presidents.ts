@@ -41,7 +41,7 @@ export const presidents: President[] = [
   { id: "6dae", dae: 6, name: "김봉구", hanja: "金鳳求", term: "2014~2017", slugPrefix: "6dae-", photo: "/presidents/06.jpg" },
   { id: "7dae", dae: 7, name: "김계동", hanja: "金啓東", term: "2017~2020", slugPrefix: "7dae-", photo: "/presidents/07.jpg" },
   { id: "8dae", dae: 8, name: "문상부", term: "2020~2025", keyword: "문상부", photo: "/presidents/08.jpg" },
-  { id: "9dae", dae: 9, name: "박대섭", term: "2025~현재", keyword: "박대섭", current: true, photo: "/presidents/09-bright.jpg" },
+  { id: "9dae", dae: 9, name: "박대섭", term: "2025~현재", keyword: "박대섭", current: true, photo: "/presidents/09-white.jpg" },
 ];
 
 export function getPresident(id: string): President | undefined {
