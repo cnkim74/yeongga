@@ -6931,6 +6931,51 @@ async function init(client: Client) {
     await markMigration(client, "board-split-hoechik-jeonggwan-2026-12-24-v1");
   }
 
+  // 자료실 (2026-12-24 사용자 요청) — 빠져 있던 〈2026년 3차 운영협의회〉(26.8.26) 추가, 날짜순 정렬.
+  // hwp 는 26-4차 자료와 같은 기준으로 통장사본·집행결과 표, 후원자별 금액, 회원 출생 연도를 가린 사본.
+  // 연도만 읽히던 2026년 자료 8건에도 회의 날짜를 넣는다(이미 날짜가 있으면 두다).
+  if (!(await hasMigration(client, "board-2026-unyeong3-docdates-2026-12-24-v1"))) {
+    const url = "/board-files/2026-3-unyeong-hyeopuihoe.hwp";
+    const fp = path.join(process.cwd(), "public", "board-files", "2026-3-unyeong-hyeopuihoe.hwp");
+    const size = fs.existsSync(fp) ? fs.statSync(fp).size : 0;
+    const DATES: [id: number, titleHas: string, date: string][] = [
+      [21, "1차 운영협의회", "2026-01-22"], // 26-1차 운영협의회 26.1.22(목)
+      [25, "PPT", "2026-03-09"], // 본문에 날짜가 없어 문서의 마지막 저장일
+      [24, "2차 운영협", "2026-05-27"],
+      [23, "2차 이사회", "2026-06-24"],
+      [33, "3차 이사회", "2026-09-10"], // 2026년 3차 정기이사회 26.9.10(목)
+      [31, "상생지원위원회", "2026-06-06"], // 본문에 날짜가 없어 문서의 마지막 저장일
+      [35, "3차 역대회장", "2026-11-24"],
+      [36, "4차 이사회", "2026-12-01"],
+    ];
+    await client.batch(
+      [
+        {
+          sql: `INSERT INTO posts (kind, title, body, author_id, author_name, pinned, doc_date)
+                SELECT 'material', '2026년 3차 운영협의회', ?, NULL, '관리자', 0, '2026-08-26'
+                WHERE NOT EXISTS (SELECT 1 FROM posts WHERE title = '2026년 3차 운영협의회')`,
+          args: [
+            "2026년 8월 26일(수) 3차 운영협의회 자료입니다. 통장사본, 후원자별 금액, 회원 출생 연도 등은 가려서 올렸습니다.",
+          ],
+        },
+        {
+          sql: `INSERT INTO post_attachments (post_id, file_url, file_name, file_size, mime, position)
+                SELECT id, ?, '26-3차 운영협의회.hwp', ?, 'application/x-hwp', 0 FROM posts
+                WHERE title = '2026년 3차 운영협의회'
+                  AND NOT EXISTS (SELECT 1 FROM post_attachments WHERE file_url = ?)`,
+          args: [url, size, url],
+        },
+        ...DATES.map(([id, has, date]) => ({
+          sql: `UPDATE posts SET doc_date = ?
+                WHERE id = ? AND instr(title, ?) > 0 AND (doc_date IS NULL OR trim(doc_date) = '')`,
+          args: [date, id, has] as (string | number)[],
+        })),
+      ],
+      "write"
+    );
+    await markMigration(client, "board-2026-unyeong3-docdates-2026-12-24-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
