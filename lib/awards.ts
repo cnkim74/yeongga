@@ -77,6 +77,15 @@ export const CULTURE_ROWS: AwardRow[] = [
     source: "40년사 256·260쪽",
     href: "/archive/moim/6dae-2016-sinnyeon-munhwasang-6",
   },
+  // 2026-12-24 사용자 요청
+  {
+    date: "2020.1.10",
+    who: "이영걸 안동한지 회장",
+    president: "김계동",
+    source: "블로그 〈안동한지 이영걸 회장 영가문화상 수상 (1)〉",
+    href: "/archive/moim/7dae-2020-sinnyeon-munhwasang",
+    more: [{ label: "사진 앨범", href: "/gallery?category=ev-2020-0110-munhwasang" }],
+  },
   {
     date: "2023.2.3",
     selected: "2022년 선정",
