@@ -6838,6 +6838,24 @@ async function init(client: Client) {
     await markMigration(client, "munhwasang-2020-0110-v1");
   }
 
+  // 연혁 〈제9대 박대섭 회장〉 사단법인 등록 내용 추가 (2026-12-24 사용자 요청).
+  // 근거: 「정관 변경허가 신청서」(설립허가일·허가번호), 25-3차 운영협의회 자료(허가 7.30, 등기 8.21, 세무서 신고 8.22).
+  // 법인등록번호·고유번호는 싣지 않는다.
+  if (!(await hasMigration(client, "yeongi-9dae-sadan-deungrok-2026-12-24-v1"))) {
+    const from = "<h2>영가회 조직의 비영리사단법인 등록으로 법적 공신력 및 세제 혜택 등 편의 도모</h2>";
+    const to =
+      from +
+      "<ul><li><p>2025.7.30 서울시 설립허가 (제2025-146호)</p></li>" +
+      "<li><p>2025.8.21 법인등기</p></li>" +
+      "<li><p>2025.8.22 강남세무서 신고</p></li></ul>";
+    await client.execute({
+      sql: `UPDATE articles SET body = REPLACE(body, ?, ?), updated_at = CURRENT_TIMESTAMP
+            WHERE chapter = 'yeongi' AND slug = '9dae-chuim' AND instr(body, ?) > 0`,
+      args: [from, to, from],
+    });
+    await markMigration(client, "yeongi-9dae-sadan-deungrok-2026-12-24-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
