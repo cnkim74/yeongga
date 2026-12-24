@@ -9,7 +9,7 @@ import { AboutTabs } from "@/components/AboutTabs";
 export const dynamic = "force-dynamic";
 
 // 현직 회장 사진 — public/brand/president-9dae.jpg 가 있을 때만 노출한다.
-const PORTRAIT_FILE = "president-9dae-white.jpg";
+const PORTRAIT_FILE = "president-9dae-natural.jpg";
 const PORTRAIT_SRC = `/brand/${PORTRAIT_FILE}`;
 
 export const metadata = {
