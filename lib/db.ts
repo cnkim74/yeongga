@@ -6893,6 +6893,44 @@ async function init(client: Client) {
     await markMigration(client, "articles-hyphen-2026-12-24-v1");
   }
 
+  // 자료실 (2026-12-24 사용자 요청) — 〈27년 회칙과 정관〉을 〈27년 회칙〉·〈27년 정관〉 두 글로.
+  // 합본 hwp(2027-hoechik-jeonggwan.hwp)도 내용·서식 그대로 회칙(5쪽)과 정관(7쪽) 두 파일로 잘랐다.
+  if (!(await hasMigration(client, "board-split-hoechik-jeonggwan-2026-12-24-v1"))) {
+    const sizeOf = (f: string) => {
+      const fp = path.join(process.cwd(), "public", "board-files", f);
+      return fs.existsSync(fp) ? fs.statSync(fp).size : 0;
+    };
+    const p = await client.execute("SELECT id FROM posts WHERE title = '27년 회칙과 정관' LIMIT 1");
+    if (p.rows.length) {
+      const pid = Number((p.rows[0] as unknown as { id: number }).id);
+      await client.batch(
+        [
+          {
+            sql: `INSERT INTO posts (kind, title, body, author_id, author_name, pinned, doc_date)
+                  SELECT kind, '27년 정관', '', author_id, author_name, 0, doc_date FROM posts
+                  WHERE id = ? AND NOT EXISTS (SELECT 1 FROM posts WHERE title = '27년 정관')`,
+            args: [pid],
+          },
+          {
+            sql: `INSERT INTO post_attachments (post_id, file_url, file_name, file_size, mime, position)
+                  SELECT id, '/board-files/2027-jeonggwan.hwp', '27년 정관.hwp', ?, 'application/x-hwp', 0 FROM posts
+                  WHERE title = '27년 정관'
+                    AND NOT EXISTS (SELECT 1 FROM post_attachments WHERE file_url = '/board-files/2027-jeonggwan.hwp')`,
+            args: [sizeOf("2027-jeonggwan.hwp")],
+          },
+          {
+            sql: `UPDATE post_attachments SET file_url = '/board-files/2027-hoechik.hwp', file_name = '27년 회칙.hwp', file_size = ?
+                  WHERE post_id = ? AND file_url = '/board-files/2027-hoechik-jeonggwan.hwp'`,
+            args: [sizeOf("2027-hoechik.hwp"), pid],
+          },
+          { sql: "UPDATE posts SET title = '27년 회칙', updated_at = CURRENT_TIMESTAMP WHERE id = ?", args: [pid] },
+        ],
+        "write"
+      );
+    }
+    await markMigration(client, "board-split-hoechik-jeonggwan-2026-12-24-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
