@@ -22,7 +22,7 @@ visibility: public
 </div>
 <figure data-type="image" data-align="center" data-width="full" class="article-figure align-center size-full">
   <img src="/archive-photos/events/2026-06-24-01.jpg" alt="">
-  <figcaption>2026년 6월 24일 제5회 영가포럼 및 신입회원 환영회 — 국방컨벤션센터</figcaption>
+  <figcaption>2026년 6월 24일 제5회 영가포럼 및 신입회원 환영회 - 국방컨벤션센터</figcaption>
 </figure>
 </div>
 
@@ -34,7 +34,7 @@ visibility: public
   <li>제1소회의실 안팎에 안동 고려문화 관련 사진 전시</li>
   <li>안동고려문화선양회 발족 : 2026.11.7 발기인 모임, 후속조치 추진</li>
 </ul>
-<p><a href="/archive/moim/9dae-2026-forum-6">→ 제6회 영가포럼 — 안동의 고려문화 재조명과 미래전략</a></p>
+<p><a href="/archive/moim/9dae-2026-forum-6">→ 제6회 영가포럼 - 안동의 고려문화 재조명과 미래전략</a></p>
 </div>
 </div>
 
@@ -44,7 +44,7 @@ visibility: public
 </div>
 <figure data-type="image" data-align="center" data-width="full" class="article-figure align-center size-full">
   <img src="/archive-photos/events/2026-01-07-01.jpg" alt="">
-  <figcaption>2026년 1월 7일 영가회 신년 인사 및 제49차 정기총회 — 국방컨벤션</figcaption>
+  <figcaption>2026년 1월 7일 영가회 신년 인사 및 제49차 정기총회 - 국방컨벤션</figcaption>
 </figure>
 </div>
 
@@ -54,7 +54,7 @@ visibility: public
 </div>
 <figure data-type="image" data-align="center" data-width="full" class="article-figure align-center size-full">
   <img src="/archive-photos/events/2025-02-07-05.jpg" alt="">
-  <figcaption>2025년 2월 7일 제9대 박대섭 회장 취임식 — 호텔 리베라 서울, 회원 200여명 참석</figcaption>
+  <figcaption>2025년 2월 7일 제9대 박대섭 회장 취임식 - 호텔 리베라 서울, 회원 200여명 참석</figcaption>
 </figure>
 </div>
 

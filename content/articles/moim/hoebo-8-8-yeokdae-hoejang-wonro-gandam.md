@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-8/p05-1.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-8호(2023년 10월 15일 발행) 5면 기사를 지면 그대로 옮겼습니다. 사진 설명의 '교보문고빌딩'은 지면대로 두었습니다(같은 호 3면 회원 동정에는 '교보생명빌딩').*
+> *편집실 안내 - 《영가회보》 8-8호(2023년 10월 15일 발행) 5면 기사를 지면 그대로 옮겼습니다. 사진 설명의 '교보문고빌딩'은 지면대로 두었습니다(같은 호 3면 회원 동정에는 '교보생명빌딩').*
 
 ![원로회원·임원 간담회](/archive-photos/hoebo/8-8/p05-1.webp)
 *서울 광화문 교보문고빌딩에 위치한 남영찬 변호사 사무실을 방문해 간담회를 갖고 있는 영가회 원로회원과 임원진*
@@ -20,7 +20,7 @@ visibility: public
 
 ## 함께 보기
 
-- ["'청렴결백, 정도경영'은 예나 지금이나 불변의 조직철학" — 류목기 제2대 영가회장 인터뷰 (4면, 같은 날)](/archive/jachui/hoebo-8-8-ryu-mokki-pungsan-interview)
+- ["'청렴결백, 정도경영'은 예나 지금이나 불변의 조직철학" - 류목기 제2대 영가회장 인터뷰 (4면, 같은 날)](/archive/jachui/hoebo-8-8-ryu-mokki-pungsan-interview)
 - [제2대 류목기(柳穆基) 회장](/archive/geul/2dae-ryu-mokgi)
 - [제4대 허동진(許東珍) 회장](/archive/geul/4dae-heo-dongjin)
 - [제5대 류종묵(柳鍾默) 회장](/archive/geul/5dae-ryu-jongmuk)

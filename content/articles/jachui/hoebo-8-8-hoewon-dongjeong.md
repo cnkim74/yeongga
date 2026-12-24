@@ -1,5 +1,5 @@
 ---
-title: "회원 동정 — 8-8호 (2023년 가을호)"
+title: "회원 동정 - 8-8호 (2023년 가을호)"
 subtitle: "《영가회보》 8-8호 3면 〈영가 사람들〉 회원 동정·영가인 동정"
 date: "2023-10-15"
 author: "편집실"
@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-8/p03-6.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-8호(2023년 10월 15일 발행) 3면 〈회원 동정〉(성명 내림차순)과 〈영가인 동정〉 박스를 지면 순서대로 옮겼습니다. 원문의 생년은 싣지 않았습니다. 사진에는 지면에 설명이 없어 성명과 직함을 달았습니다(김의승·이재욱 항목에는 지면에 사진이 없습니다). 류진 항목의 '발혔다'는 '밝혔다'로 바로잡았습니다. 같은 면 하단의 조봉환 원장 칼럼은 [영가경제연구원 조만간 설립절차 마무리](/archive/jachui/hoebo-8-8-yeongga-gyeongje-yeonguwon-mamuri) 글에 이어 실었습니다.*
+> *편집실 안내 - 《영가회보》 8-8호(2023년 10월 15일 발행) 3면 〈회원 동정〉(성명 내림차순)과 〈영가인 동정〉 박스를 지면 순서대로 옮겼습니다. 원문의 생년은 싣지 않았습니다. 사진에는 지면에 설명이 없어 성명과 직함을 달았습니다(김의승·이재욱 항목에는 지면에 사진이 없습니다). 류진 항목의 '발혔다'는 '밝혔다'로 바로잡았습니다. 같은 면 하단의 조봉환 원장 칼럼은 [영가경제연구원 조만간 설립절차 마무리](/archive/jachui/hoebo-8-8-yeongga-gyeongje-yeonguwon-mamuri) 글에 이어 실었습니다.*
 
 ![김성한](/archive-photos/hoebo/8-8/p03-2.webp)
 *김성한 DGB생명보험 대표이사*
@@ -44,9 +44,9 @@ visibility: public
 
 ## 함께 보기
 
-- [예정된 미래, 만들어 가는 미래 — 이재욱 (6면)](/archive/geul/hoebo-8-8-lee-jaeil-yejeongdoen-mirae)
-- [지방소멸과 도농상생 — 김의승 (7면)](/archive/geul/hoebo-8-8-kim-jisook-doonong)
-- ["'청렴결백, 정도경영'은 예나 지금이나 불변의 조직철학" — 류목기 인터뷰, 류진 회장 이야기 (4면)](/archive/jachui/hoebo-8-8-ryu-mokki-pungsan-interview)
-- [회원 동정 — 8-7호 (2023년 여름호)](/archive/jachui/hoebo-8-7-hoewon-dongjeong) (8-7호)
+- [예정된 미래, 만들어 가는 미래 - 이재욱 (6면)](/archive/geul/hoebo-8-8-lee-jaeil-yejeongdoen-mirae)
+- [지방소멸과 도농상생 - 김의승 (7면)](/archive/geul/hoebo-8-8-kim-jisook-doonong)
+- ["'청렴결백, 정도경영'은 예나 지금이나 불변의 조직철학" - 류목기 인터뷰, 류진 회장 이야기 (4면)](/archive/jachui/hoebo-8-8-ryu-mokki-pungsan-interview)
+- [회원 동정 - 8-7호 (2023년 여름호)](/archive/jachui/hoebo-8-7-hoewon-dongjeong) (8-7호)
 
 출처: 《영가회보》 8-8호 (2023년 가을호) 3면

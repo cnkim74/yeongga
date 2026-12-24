@@ -23,16 +23,16 @@ visibility: public
 
 | 시기 | 행사 |
 | --- | --- |
-| 1977.3.26 | [창립총회](/archive/moim/1977-changrip-chongdae) — 견지동 덕수빌딩, 61명 |
+| 1977.3.26 | [창립총회](/archive/moim/1977-changrip-chongdae) - 견지동 덕수빌딩, 61명 |
 | 1977.3.26 | [회칙 제정](/archive/moim/1977-hoechik-jejeong) |
-| 1978 | [첫 정기총회](/archive/moim/1978-jeongi-chongdae) — 창립 1주년 |
+| 1978 | [첫 정기총회](/archive/moim/1978-jeongi-chongdae) - 창립 1주년 |
 | 1980 | [정기총회·신년하례회](/archive/moim/1980-jeongi-sinnyeon) |
-| 1982.3.25 | [《영가문화》 제1집 발간](/archive/moim/1982-yeongga-munhwa-1-balgan) — 창립 5주년 |
+| 1982.3.25 | [《영가문화》 제1집 발간](/archive/moim/1982-yeongga-munhwa-1-balgan) - 창립 5주년 |
 | 1983.4.26 | [회칙 1차 개정](/archive/moim/1983-hoechik-1cha) |
 | 1985 | [안동 탐방 1회](/archive/moim/andong-tabang-1hoe) |
-| 1998.7.10 | [《영가문화》 제2집 발간](/archive/moim/1998-yeongga-munhwa-2-balgan) — 창립 20주년 |
+| 1998.7.10 | [《영가문화》 제2집 발간](/archive/moim/1998-yeongga-munhwa-2-balgan) - 창립 20주년 |
 | 1998.10.23 | [김해길 초대 회장 퇴임](/archive/moim/1998-kim-haegil-jongryo) |
-| 1998.10.24 | [임시총회 — 류목기 2대 회장 선임, 회칙 2차 개정](/archive/moim/1998-imsi-chongdae) |
+| 1998.10.24 | [임시총회 - 류목기 2대 회장 선임, 회칙 2차 개정](/archive/moim/1998-imsi-chongdae) |
 
 ## 정기 행사의 틀
 

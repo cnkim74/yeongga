@@ -8,7 +8,7 @@ tags: "영가회, 永嘉會, 자취, 행정통합, 안동예천통합, 권기창
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-3호(2022년 7월 15일 발행) 1면 머리기사를 지면 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회보》 8-3호(2022년 7월 15일 발행) 1면 머리기사를 지면 그대로 옮겼습니다.*
 
 예천·안동 행정구역 통합논의가 급물살을 탈 것으로 기대되고 있다.
 
@@ -26,9 +26,9 @@ visibility: public
 
 ## 함께 보기
 
-- ["함께 손을 잡고 새로운 안동으로" — 권기창 안동시장 취임](/archive/moim/hoebo-8-3-kwon-gichang-anndong-chuim)
-- [8월 '예천곤충축제' 성공 개최 노력 — 김학동 예천군수 취임](/archive/hyang/hoebo-8-3-yecheon-gonchung-chukje)
-- [경북도청신도시의 아킬레스건 — 김정호](/archive/geul/hoebo-8-3-kim-myeongho-akiles-geon)
+- ["함께 손을 잡고 새로운 안동으로" - 권기창 안동시장 취임](/archive/moim/hoebo-8-3-kwon-gichang-anndong-chuim)
+- [8월 '예천곤충축제' 성공 개최 노력 - 김학동 예천군수 취임](/archive/hyang/hoebo-8-3-yecheon-gonchung-chukje)
+- [경북도청신도시의 아킬레스건 - 김정호](/archive/geul/hoebo-8-3-kim-myeongho-akiles-geon)
 - [권기창 안동시장·조은희 의원 당선축하연 및 간담회](/archive/moim/hoebo-8-3-dangsun-chukhayeon)
 - [예천·안동 주민 58.4%가 행정구역 통합에 '긍정적'](/archive/jachui/hoebo-8-2-haengjeong-tonghap-josa) (8-2호)
 

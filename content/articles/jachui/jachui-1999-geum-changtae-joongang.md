@@ -9,7 +9,7 @@ cover: "/archive-photos/40y/40y-1999-geum-changtae-chwiimsik.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회 40년사》 75~76쪽 〈영가회 금창태 회원 중앙일보 사장 취임〉을 책 그대로 옮겼습니다. 원문의 생년은 싣지 않았습니다.*
+> *편집실 안내 - 《영가회 40년사》 75~76쪽 〈영가회 금창태 회원 중앙일보 사장 취임〉을 책 그대로 옮겼습니다. 원문의 생년은 싣지 않았습니다.*
 
 ![금창태 중앙일보 사장 취임식](/archive-photos/40y/40y-1999-geum-changtae-chwiimsik.webp)
 *금창태 중앙일보 사장 취임식*

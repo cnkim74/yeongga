@@ -1,5 +1,5 @@
 ---
-title: "김희곤(金喜坤) — 안동대학교 교수 · 안동독립운동기념관장"
+title: "김희곤(金喜坤) - 안동대학교 교수 · 안동독립운동기념관장"
 subtitle: "2005년 신년하례회 특강, 2014년 영가문화상 수상"
 author: "편집실"
 date: "2014-01-10"
@@ -35,7 +35,7 @@ visibility: public
 
 ## 함께 보기
 
-- 〈[안동독립운동의 특성](/archive/geul/geul-dongnipundong)〉 — 40년사에 실린 김희곤 교수의 기고문
+- 〈[안동독립운동의 특성](/archive/geul/geul-dongnipundong)〉 - 40년사에 실린 김희곤 교수의 기고문
 - 〈[2005.1.13 신년하례회·정기총회](/archive/moim/3dae-2005-sinnyeon-kimhuigon)〉
 - 〈[2014.1.10 신년하례회](/archive/moim/5dae-2014-sinnyeon-munhwasang-5)〉
 

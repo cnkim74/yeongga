@@ -9,7 +9,7 @@ cover: "/archive-photos/40y/40y-2002-pungsan-angang.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회 40년사》 96쪽 〈영가회원 ㈜풍산 안강공장 견학〉을 책 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회 40년사》 96쪽 〈영가회원 ㈜풍산 안강공장 견학〉을 책 그대로 옮겼습니다.*
 
 ![영가회원 ㈜풍산 안강공장 견학](/archive-photos/40y/40y-2002-pungsan-angang.webp)
 *영가회원 ㈜풍산 안강공장 견학*

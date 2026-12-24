@@ -9,7 +9,7 @@ cover: "/archive-photos/40y/40y-2004-geum-changtae-godae.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회 40년사》 119~120쪽 〈금창태 회장 ‘고대경제인대상’ 수상〉을 책 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회 40년사》 119~120쪽 〈금창태 회장 ‘고대경제인대상’ 수상〉을 책 그대로 옮겼습니다.*
 
 ![금창태 회장 ‘고대경제인대상’ 수상](/archive-photos/40y/40y-2004-geum-changtae-godae.webp)
 *금창태 회장 ‘고대경제인대상’ 수상*

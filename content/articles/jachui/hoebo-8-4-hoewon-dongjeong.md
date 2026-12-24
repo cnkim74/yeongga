@@ -1,5 +1,5 @@
 ---
-title: "회원 동정 — 8-4호 (2022년 가을호)"
+title: "회원 동정 - 8-4호 (2022년 가을호)"
 subtitle: "《영가회보》 8-4호 3면 〈회원 동정〉·〈영가단신〉"
 date: "2022-10-15"
 author: "편집실"
@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-4/p03-3.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-4호(2022년 10월 15일 발행) 3면 〈회원 동정〉(성명 내림차순)과 〈영가단신〉을 지면 순서대로 옮겼습니다. 원문의 생년·출생연도는 개인정보라 싣지 않았습니다.*
+> *편집실 안내 - 《영가회보》 8-4호(2022년 10월 15일 발행) 3면 〈회원 동정〉(성명 내림차순)과 〈영가단신〉을 지면 순서대로 옮겼습니다. 원문의 생년·출생연도는 개인정보라 싣지 않았습니다.*
 
 ![금춘수](/archive-photos/hoebo/8-4/p03-3.webp)
 *금춘수 한화그룹 부회장*
@@ -52,7 +52,7 @@ visibility: public
 
 ## 함께 보기
 
-- ['욕심내지 않고 외길 걸어온 것이 원동력' — 권기욱 우평건설 회장](/archive/jachui/hoebo-8-4-gihoek-daedam-dongbang)
-- [회원 동정 — 8-3호 (2022년 여름호)](/archive/jachui/hoebo-8-3-hoewon-dongjeong)
+- ['욕심내지 않고 외길 걸어온 것이 원동력' - 권기욱 우평건설 회장](/archive/jachui/hoebo-8-4-gihoek-daedam-dongbang)
+- [회원 동정 - 8-3호 (2022년 여름호)](/archive/jachui/hoebo-8-3-hoewon-dongjeong)
 
 출처: 《영가회보》 8-4호 (2022년 가을호) 3면

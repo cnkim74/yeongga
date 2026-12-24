@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-8/p02-3.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-8호(2023년 10월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회보》 8-8호(2023년 10월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다.*
 
 ![김영식](/archive-photos/hoebo/8-8/p02-3.webp)
 *김영식 전 재경안동향우회장*
@@ -41,6 +41,6 @@ visibility: public
 ## 함께 보기
 
 - ['안동의 날' 행사 성대하게 열려 (1면)](/archive/hyang/hoebo-8-8-andong-nal-haengsa)
-- ['한국 정신문화의 수도' 안동, 그리고 안동향우회 — 김영식 회장 이임 때의 금경수 취임사](/archive/geul/hoebo-8-7-jeong-jaeseok-jeongsin-munhwa) (8-7호)
+- ['한국 정신문화의 수도' 안동, 그리고 안동향우회 - 김영식 회장 이임 때의 금경수 취임사](/archive/geul/hoebo-8-7-jeong-jaeseok-jeongsin-munhwa) (8-7호)
 
 출처: 《영가회보》 8-8호 (2023년 가을호) 2면

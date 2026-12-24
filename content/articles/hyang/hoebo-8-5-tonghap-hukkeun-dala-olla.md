@@ -8,7 +8,7 @@ tags: "영가회, 永嘉會, 자취, 행정통합, 안동예천통합, 신도시
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-5호(2023년 1월 15일 발행) 1면 머리기사를 지면 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회보》 8-5호(2023년 1월 15일 발행) 1면 머리기사를 지면 그대로 옮겼습니다.*
 
 **권기창 시장, "새해부터 토론회 등 공론의 장 마련할 것"**
 
@@ -26,7 +26,7 @@ visibility: public
 
 ## 함께 보기
 
-- [안동·예천 행정구역 통합과 상생발전 — 권중근 (2면 특별기고)](/archive/geul/hoebo-8-5-kwon-yonggeun-tonghap-sangsaeng)
+- [안동·예천 행정구역 통합과 상생발전 - 권중근 (2면 특별기고)](/archive/geul/hoebo-8-5-kwon-yonggeun-tonghap-sangsaeng)
 - [경북북부 국회의원 선거구 획정 놓고 벌써 논란 (4면)](/archive/hyang/hoebo-8-5-seongugu-hwakjeong)
 - ['안동·예천 행정구역 통합 안되면 도청신도시는 별도로 분리될 수밖에 없어'](/archive/hyang/hoebo-8-4-tonghap-bunri-gongyeon) (8-4호)
 - [예천·안동 주민 58.4%가 행정구역 통합에 '긍정적'](/archive/jachui/hoebo-8-2-haengjeong-tonghap-josa) (8-2호)

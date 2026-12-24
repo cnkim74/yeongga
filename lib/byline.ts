@@ -41,7 +41,7 @@ function splitTop(s: string): string[] {
     if ("(（〈《「『[".includes(c)) depth++;
     if (")）〉》」』]".includes(c)) depth = Math.max(0, depth - 1);
     if (depth === 0) {
-      const m = s.slice(i).match(/^\s+[·—/]\s+/);
+      const m = s.slice(i).match(/^\s+[·—/-]\s+/);
       if (m) {
         out.push(cur);
         cur = "";

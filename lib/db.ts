@@ -4,7 +4,8 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { hashPassword } from "./passwords";
-import { looksLikeHTML, renderMarkdown } from "./markdown";
+import { looksLikeHTML, looksLikeWrappedMarkdown, renderMarkdown } from "./markdown";
+import { hyphenateMarkdown, hyphenateWrappedMarkdown } from "./dash";
 import { JACHUI_TO_HYANG_2026_11 } from "./moved-articles";
 
 /**
@@ -6854,6 +6855,42 @@ async function init(client: Client) {
       args: [from, to, from],
     });
     await markMigration(client, "yeongi-9dae-sadan-deungrok-2026-12-24-v1");
+  }
+
+  // 전체 글의 긴 줄표(—, 모양이 같은 ―)를 짧은 줄표(-)로 (2026-12-24 사용자 요청).
+  // 바꾸기 전 본문은 버전 기록(article_revisions)에 남긴다. updated_at 은 건드리지 않는다.
+  if (!(await hasMigration(client, "articles-hyphen-2026-12-24-v1"))) {
+    const has = (c: string) => `(instr(${c}, '—') > 0 OR instr(${c}, '―') > 0)`;
+    const swap = (c: string) => `${c} = REPLACE(REPLACE(${c}, '—', '-'), '―', '-')`;
+    // 본문이 마크다운이거나 <p> 로만 감싼 마크다운이면 줄 맨 앞 줄표를 따로 다뤄야 한다.
+    const rows = await client.execute(
+      `SELECT id, body FROM articles
+       WHERE ${has("body")} AND (substr(ltrim(body, ' ' || char(9,10,13)), 1, 1) <> '<'
+         OR (instr(body, '#') > 0 OR instr(body, '|') > 0))`
+    );
+    const stmts: { sql: string; args: (string | number)[] }[] = [
+      { sql: `INSERT INTO article_revisions (article_id, body) SELECT id, body FROM articles WHERE ${has("body")}`, args: [] },
+    ];
+    for (const r of rows.rows) {
+      const row = r as unknown as { id: number; body: string };
+      const body = String(row.body);
+      const next = looksLikeWrappedMarkdown(body)
+        ? hyphenateWrappedMarkdown(body)
+        : looksLikeHTML(body)
+          ? null // 보통 HTML 은 아래에서 한 번에
+          : hyphenateMarkdown(body);
+      if (next !== null) {
+        stmts.push({
+          sql: `UPDATE articles SET body = ? WHERE id = ? AND ${has("body")}`,
+          args: [next, Number(row.id)],
+        });
+      }
+    }
+    for (const c of ["body", "title", "subtitle", "author", "excerpt"]) {
+      stmts.push({ sql: `UPDATE articles SET ${swap(c)} WHERE ${has(c)}`, args: [] });
+    }
+    await client.batch(stmts, "write");
+    await markMigration(client, "articles-hyphen-2026-12-24-v1");
   }
 
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)

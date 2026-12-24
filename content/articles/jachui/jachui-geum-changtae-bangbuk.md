@@ -9,7 +9,7 @@ cover: "/archive-photos/40y/40y-2000-geum-changtae-bangbuk.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회 40년사》 84쪽 〈중앙일보 사장 금창태 회원 방북 특강〉을 책 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회 40년사》 84쪽 〈중앙일보 사장 금창태 회원 방북 특강〉을 책 그대로 옮겼습니다.*
 
 ![금창태 중앙일보 사장, 김정일 위원장](/archive-photos/40y/40y-2000-geum-changtae-bangbuk.webp)
 *금창태 중앙일보 사장, 김정일 위원장*

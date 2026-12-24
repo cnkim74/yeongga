@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-4/p02-4.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-4호(2022년 10월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회보》 8-4호(2022년 10월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다.*
 
 ![출향기업체 대표 간담회](/archive-photos/hoebo/8-4/p02-4.webp)
 ![출향기업체 대표 간담회](/archive-photos/hoebo/8-4/p02-3.webp)

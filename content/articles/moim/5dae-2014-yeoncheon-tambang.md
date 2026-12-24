@@ -1,5 +1,5 @@
 ---
-title: "2014.10.29 하반기 문화유적 탐방 — 연천·한탄강"
+title: "2014.10.29 하반기 문화유적 탐방 - 연천·한탄강"
 subtitle: "재인폭포 · 고석정 · 한탄강"
 date: "2014-10-29"
 author: "편집실"
@@ -9,7 +9,7 @@ cover: "/archive-photos/40y/moim/5dae-2014-yeoncheon-tambang-1.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회 40년사》 234~237쪽을 근거로 정리했습니다.*
+> *편집실 안내 - 《영가회 40년사》 234~237쪽을 근거로 정리했습니다.*
 
 ![](/archive-photos/40y/moim/5dae-2014-yeoncheon-tambang-1.webp)
 

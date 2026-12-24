@@ -1,5 +1,5 @@
 ---
-title: "영가회 명예회원 위촉 — 권영진·정태주·권태형"
+title: "영가회 명예회원 위촉 - 권영진·정태주·권태형"
 subtitle: "《영가회보》 8-7호 2면"
 date: "2023-07-15"
 author: "편집실"
@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-7/p02-2.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-7호(2023년 7월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다. 이전 판 제목의 '한영기·강성봉·안태원'은 지면과 달라 바로잡았습니다.*
+> *편집실 안내 - 《영가회보》 8-7호(2023년 7월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다. 이전 판 제목의 '한영기·강성봉·안태원'은 지면과 달라 바로잡았습니다.*
 
 ![권영진](/archive-photos/hoebo/8-7/p02-2.webp)
 *권영진 전 대구시장*
@@ -30,8 +30,8 @@ visibility: public
 
 ## 함께 보기
 
-- [정담 — 권영진 전 대구시장·문상부 회장·정종수 수석부회장 (5면)](/archive/geul/hoebo-8-7-kwon-yeongchal-tteok-sirui)
-- ["21세기 휴먼르네상스 경영으로 지역과 함께 글로벌 브랜드 성장 가져올 것" — 권태형 (9면)](/archive/geul/hoebo-8-7-kwon-yeongcheol-renaissance)
+- [정담 - 권영진 전 대구시장·문상부 회장·정종수 수석부회장 (5면)](/archive/geul/hoebo-8-7-kwon-yeongchal-tteok-sirui)
+- ["21세기 휴먼르네상스 경영으로 지역과 함께 글로벌 브랜드 성장 가져올 것" - 권태형 (9면)](/archive/geul/hoebo-8-7-kwon-yeongcheol-renaissance)
 - [안동시장 등 영가회 명예회원 위촉](/archive/jachui/hoebo-8-3-myeongye-hoewon) (8-3호)
 - [영가회 명예회원 위촉](/archive/jachui/hoebo-8-5-myeongye-hoewon-2-bun) (8-5호)
 

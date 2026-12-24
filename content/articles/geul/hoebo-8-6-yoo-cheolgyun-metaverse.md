@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-6/p06-3.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-6호(2023년 4월 15일 발행) 6면에 실린 정기총회 특강 요지를 지면 그대로 옮겼습니다. 8-5호에는 같은 분이 '류철균'으로 적혀 있습니다.*
+> *편집실 안내 - 《영가회보》 8-6호(2023년 4월 15일 발행) 6면에 실린 정기총회 특강 요지를 지면 그대로 옮겼습니다. 8-5호에는 같은 분이 '류철균'으로 적혀 있습니다.*
 
 ![유철균 대구경북연구원장 특강](/archive-photos/hoebo/8-6/p06-3.webp)
 
@@ -26,6 +26,6 @@ visibility: public
 ## 함께 보기
 
 - [영가회 정기총회 개최, 올해 사업계획 확정](/archive/moim/hoebo-8-6-jeonggi-chonghoe)
-- [2022 영가희망포럼 — 토론자 유철균](/archive/moim/hoebo-8-4-yeongga-himang-forum-2022) (8-4호)
+- [2022 영가희망포럼 - 토론자 유철균](/archive/moim/hoebo-8-4-yeongga-himang-forum-2022) (8-4호)
 
 출처: 《영가회보》 8-6호 (2023년 봄호) 6면

@@ -9,7 +9,7 @@ cover: "/archive-photos/unsplash/07-aolXLWyU.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-7호(2023년 7월 15일 발행) 11면에 전재된 취임사를 지면 그대로 옮겼습니다. 이전 판에서 '정재석 (재경안동향우회 회장)'으로 적었던 필자는 지면대로 금경수 재경안동향우회장으로 바로잡았습니다.*
+> *편집실 안내 - 《영가회보》 8-7호(2023년 7월 15일 발행) 11면에 전재된 취임사를 지면 그대로 옮겼습니다. 이전 판에서 '정재석 (재경안동향우회 회장)'으로 적었던 필자는 지면대로 금경수 재경안동향우회장으로 바로잡았습니다.*
 
 ![금경수](/archive-photos/hoebo/8-7/p11-2.webp)
 *재경안동향우회장 금경수*
@@ -48,7 +48,7 @@ visibility: public
 
 ## 함께 보기
 
-- [회원 동정 — 8-7호: 금경수 재경안동향우회장 선출 (3면)](/archive/jachui/hoebo-8-7-hoewon-dongjeong)
-- [안동사랑 고향사랑기부 줄이어 — 재경안동향우회 3억원 기부 약정 (1면)](/archive/jachui/hoebo-8-7-gohyangsarang-yakjeong)
+- [회원 동정 - 8-7호: 금경수 재경안동향우회장 선출 (3면)](/archive/jachui/hoebo-8-7-hoewon-dongjeong)
+- [안동사랑 고향사랑기부 줄이어 - 재경안동향우회 3억원 기부 약정 (1면)](/archive/jachui/hoebo-8-7-gohyangsarang-yakjeong)
 
 출처: 《영가회보》 8-7호 (2023년 여름호) 11면

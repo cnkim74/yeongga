@@ -1,5 +1,5 @@
 ---
-title: "제49차 정기총회 — 2026.1.7"
+title: "제49차 정기총회 - 2026.1.7"
 subtitle: "창립 50년을 한 해 앞두고"
 date: "2026-01-07"
 author: "편집실"
@@ -24,9 +24,9 @@ visibility: public
 
 이 총회가 보고한 2025년은 회에 여러 매듭이 지어진 해였습니다.
 
-- 〈[사단법인 전환](/archive/yeongi/sadan-beobin-2025)〉 — 7월 허가, 8월 등기
-- 〈[영가포럼 출범](/archive/yeongi/yeongga-forum-chulbeom-2025)〉 — 6월 제1회, 9월 국회의원회관
-- 〈[원로회의](/archive/yeongi/wonro-hoeui-2025)〉 — 7월 회칙 제13조
+- 〈[사단법인 전환](/archive/yeongi/sadan-beobin-2025)〉 - 7월 허가, 8월 등기
+- 〈[영가포럼 출범](/archive/yeongi/yeongga-forum-chulbeom-2025)〉 - 6월 제1회, 9월 국회의원회관
+- 〈[원로회의](/archive/yeongi/wonro-hoeui-2025)〉 - 7월 회칙 제13조
 - 〈[디지털 50년사](/archive/yeongi/digital-50nyeonsa-2026)〉 준비 착수
 
 ## 다음 해, 창립 50주년
@@ -35,7 +35,7 @@ visibility: public
 
 ## 정리
 
-- 제49차 — **50년을 한 해 앞둔 총회**
+- 제49차 - **50년을 한 해 앞둔 총회**
 - 사단법인·포럼·원로회의·아카이브가 모두 자리 잡은 뒤 맞은 새해
 
 > 출처: 2026년 제49차 정기총회 회순, 《영가회보》 9-4호

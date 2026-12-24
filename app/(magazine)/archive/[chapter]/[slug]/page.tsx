@@ -41,7 +41,7 @@ export async function generateMetadata({
   const article = await getArticleBySlug(chapter, slug);
   if (!article) return {};
   return {
-    title: `${article.title} — 영가회 아카이브`,
+    title: `${article.title} - 영가회 아카이브`,
     description: article.excerpt ?? undefined,
   };
 }

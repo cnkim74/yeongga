@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-3/p02-2.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-3호(2022년 7월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다. 원문의 개인 생년은 싣지 않았습니다.*
+> *편집실 안내 - 《영가회보》 8-3호(2022년 7월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다. 원문의 개인 생년은 싣지 않았습니다.*
 
 ![영가회 원로회원 간담회](/archive-photos/hoebo/8-3/p02-2.webp)
 *영가회 원로회원 간담회*
@@ -24,7 +24,7 @@ visibility: public
 
 ## 함께 보기
 
-- ["45년 영가회가 자체 사무실도 없다니…" — 장원석](/archive/geul/hoebo-8-3-jeong-changsik-45nyeon-samusil)
+- ["45년 영가회가 자체 사무실도 없다니…" - 장원석](/archive/geul/hoebo-8-3-jeong-changsik-45nyeon-samusil)
 - [권기창 안동시장·조은희 의원 당선축하연 및 간담회](/archive/moim/hoebo-8-3-dangsun-chukhayeon)
 
 출처: 《영가회보》 8-3호 (2022년 여름호) 2면

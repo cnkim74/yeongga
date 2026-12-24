@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-6/p02-1.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-6호(2023년 4월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회보》 8-6호(2023년 4월 15일 발행) 2면 기사를 지면 그대로 옮겼습니다.*
 
 ![권호량 위원장 인사말](/archive-photos/hoebo/8-6/p02-1.webp)
 *예천지역 통합찬성 민간협의체가 3월17일 구성된 후 권호량위원장이 인사말을 하고 있다.*
@@ -32,8 +32,8 @@ visibility: public
 
 ## 함께 보기
 
-- [예천·안동 행정구역 통합, 특수성에서 출발해야 — 권호량 (9면)](/archive/geul/hoebo-8-6-kwon-yongseol-teuksuseong)
-- [예천과 안동, 유연한 지혜와 용기를 발휘해야 한다 — 권세준 (8면)](/archive/geul/hoebo-8-6-jin-sejun-yuyeonhan-jihye)
+- [예천·안동 행정구역 통합, 특수성에서 출발해야 - 권호량 (9면)](/archive/geul/hoebo-8-6-kwon-yongseol-teuksuseong)
+- [예천과 안동, 유연한 지혜와 용기를 발휘해야 한다 - 권세준 (8면)](/archive/geul/hoebo-8-6-jin-sejun-yuyeonhan-jihye)
 - ['예천·안동 행정구역 통합' 논의 후끈 달아 올라](/archive/hyang/hoebo-8-5-tonghap-hukkeun-dala-olla) (8-5호)
 
 출처: 《영가회보》 8-6호 (2023년 봄호) 2면

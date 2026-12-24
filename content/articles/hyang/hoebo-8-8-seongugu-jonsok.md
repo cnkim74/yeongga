@@ -1,5 +1,5 @@
 ---
-title: "\"안동·예천 현행 선거구 존속시켜 달라\" — 내년 총선 앞두고 분리우려에 반대 목소리 높아"
+title: "\"안동·예천 현행 선거구 존속시켜 달라\" - 내년 총선 앞두고 분리우려에 반대 목소리 높아"
 subtitle: "《영가회보》 8-8호 1면 머리기사"
 date: "2023-10-15"
 author: "편집실"
@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-8/p01-1.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-8호(2023년 10월 15일 발행) 1면 머리기사를 지면 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회보》 8-8호(2023년 10월 15일 발행) 1면 머리기사를 지면 그대로 옮겼습니다.*
 
 *부제: 내년 총선 앞두고 분리우려에 반대 목소리 높아, 시민단체 예천·울진 주민 여론조사 실시*
 
@@ -32,7 +32,7 @@ visibility: public
 
 ## 함께 보기
 
-- [지방 균형발전과 고향 '安東' 살리기 — 정종수 칼럼 (2면)](/archive/geul/hoebo-8-8-jeong-jongsu-jibang-balgyeon)
+- [지방 균형발전과 고향 '安東' 살리기 - 정종수 칼럼 (2면)](/archive/geul/hoebo-8-8-jeong-jongsu-jibang-balgyeon)
 - [군위, 대구 편입에 따른 경북 지역구 조정 난항](/archive/hyang/hoebo-8-7-gunwi-daegu-pyeoni) (8-7호)
 - [안동시의회, 안동·예천 국회의원 선거구 존속 요구](/archive/hyang/hoebo-8-6-sigugu-jonsok-yogu) (8-6호)
 

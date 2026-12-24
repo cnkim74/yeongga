@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-3/p03-9.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-3호(2022년 7월 15일 발행) 3면 〈잠깐!〉 기사를 지면 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회보》 8-3호(2022년 7월 15일 발행) 3면 〈잠깐!〉 기사를 지면 그대로 옮겼습니다.*
 
 ![철탑산업훈장 수훈](/archive-photos/hoebo/8-3/p03-9.webp)
 *올해 5월25일 윤석열 대통령으로부터 철탑산업훈장을 수훈하는 김정현 대표*
@@ -31,6 +31,6 @@ visibility: public
 
 ## 함께 보기
 
-- [회원 동정 — 8-3호 (2022년 여름호)](/archive/jachui/hoebo-8-3-hoewon-dongjeong)
+- [회원 동정 - 8-3호 (2022년 여름호)](/archive/jachui/hoebo-8-3-hoewon-dongjeong)
 
 출처: 《영가회보》 8-3호 (2022년 여름호) 3면

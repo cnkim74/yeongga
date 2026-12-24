@@ -9,7 +9,7 @@ cover: "/archive-photos/40y/40y-geul-kwon-wongi-saibi-1.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회 40년사》 335쪽 〈사이비(似而非) 벤처기업과 노블리스 오블리지(Noblesse Oblige)〉를 책 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회 40년사》 335쪽 〈사이비(似而非) 벤처기업과 노블리스 오블리지(Noblesse Oblige)〉를 책 그대로 옮겼습니다.*
 
 ![권원기](/archive-photos/40y/40y-geul-kwon-wongi-saibi-1.webp)
 *전 한국기술대학교 총장 / 과기처 차관 權原基*

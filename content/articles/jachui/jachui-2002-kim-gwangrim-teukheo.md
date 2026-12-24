@@ -9,7 +9,7 @@ cover: "/archive-photos/40y/40y-2002-kim-gwangrim.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회 40년사》 95쪽 〈김광림 회원 특허청장 취임 축하연〉을 책 그대로 옮겼습니다.*
+> *편집실 안내 - 《영가회 40년사》 95쪽 〈김광림 회원 특허청장 취임 축하연〉을 책 그대로 옮겼습니다.*
 
 ![김광림 회원 특허청장 취임 축하연](/archive-photos/40y/40y-2002-kim-gwangrim.webp)
 *김광림 회원 특허청장 취임 축하연*

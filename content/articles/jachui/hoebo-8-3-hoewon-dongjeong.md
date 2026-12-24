@@ -1,5 +1,5 @@
 ---
-title: "회원 동정 — 8-3호 (2022년 여름호)"
+title: "회원 동정 - 8-3호 (2022년 여름호)"
 subtitle: "《영가회보》 8-3호 3면 〈회원 동정〉"
 date: "2022-07-15"
 author: "편집실"
@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-3/p03-1.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-3호(2022년 7월 15일 발행) 3면 〈회원 동정〉을 지면 순서(성명 내림차순)대로 옮겼습니다. 원문의 생년은 개인정보라 싣지 않았습니다. 이전 판의 명단은 지면과 달라 지면대로 바로잡았습니다.*
+> *편집실 안내 - 《영가회보》 8-3호(2022년 7월 15일 발행) 3면 〈회원 동정〉을 지면 순서(성명 내림차순)대로 옮겼습니다. 원문의 생년은 개인정보라 싣지 않았습니다. 이전 판의 명단은 지면과 달라 지면대로 바로잡았습니다.*
 
 ![김세동](/archive-photos/hoebo/8-3/p03-1.webp)
 *김세동 문화일보 논설위원*
@@ -53,7 +53,7 @@ visibility: public
 
 ## 함께 보기
 
-- [윤석열 대통령으로부터 철탑산업훈장 수훈 — 김정현](/archive/jachui/hoebo-8-3-kim-jeonghyun-cheoltap-sanjang-suhun)
-- [회원 동정 — 8-2호 (2022년 봄호)](/archive/jachui/hoebo-8-2-hoewon-dongjeong)
+- [윤석열 대통령으로부터 철탑산업훈장 수훈 - 김정현](/archive/jachui/hoebo-8-3-kim-jeonghyun-cheoltap-sanjang-suhun)
+- [회원 동정 - 8-2호 (2022년 봄호)](/archive/jachui/hoebo-8-2-hoewon-dongjeong)
 
 출처: 《영가회보》 8-3호 (2022년 여름호) 3면

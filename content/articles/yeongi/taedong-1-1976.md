@@ -293,7 +293,7 @@ html[data-theme="dark"] .ygcl-card p { color: #e8e4d8; }
 
 <div class="ygcl-intro">
   <p>마침 일기노트를 정리하던 중 1976~77년도 일기에 영가회 창립에 관한 기록이 비교적 상세히 적혀있어, 20여 년 전 그 시절의 기록을 회상하는 기회가 되었다. 선상생활에서는 매일 항해일지와 어로일지를 기록하는 것이 40여 년간 가히 하루도 빠짐없이 계속되어, 지난날을 회고해 보는 것도 무의미하지는 않다.</p>
-  <div class="ygcl-byline">― 張元碩 (안동대학교 총동창회장)</div>
+  <div class="ygcl-byline">- 張元碩 (안동대학교 총동창회장)</div>
 </div>
 
 <div class="ygcl-timeline">
@@ -301,15 +301,15 @@ html[data-theme="dark"] .ygcl-card p { color: #e8e4d8; }
   <div class="ygcl-item">
     <div class="ygcl-pill">1976년 8월 5일 (목)</div>
     <div class="ygcl-card">
-      <h2>첫 연락 — "용수산" 약속 성사</h2>
+      <h2>첫 연락 - "용수산" 약속 성사</h2>
       <p>안동의 김병희(안동중학교 2회)가 3번이나 전화를 걸어, 청와대에 있는 류혁인 정무수석을 만날 수 있도록 주선해 달라고 부탁해왔다. 거의 매일 저녁 전화등살에 못 배겨 류 수석과 통화가 이루어졌고, 쾌히 1주일 후 점심을 청와대 근처 한정식집 <strong>"용수산"</strong>으로 약속을 받아냈다.</p>
     </div>
   </div>
 
   <div class="ygcl-item ygcl-hl">
-    <div class="ygcl-pill">1976년 8월 12일 (목) — 1차 모임</div>
+    <div class="ygcl-pill">1976년 8월 12일 (목) - 1차 모임</div>
     <div class="ygcl-card">
-      <h2>영가회의 "잉태날" — 용수산 첫 모임</h2>
+      <h2>영가회의 "잉태날" - 용수산 첫 모임</h2>
       <p>약속한 용수산 한정식집에 가보니, 연락하지도 아니한 이상두(안동중학교 졸업, 대학교수)가 金秉熙 형과 함께 나와 있었다. 류혁인 수석이 도착해 식사 중 김병희 형은 안동중학교 동창회 결성 준비가 안동에서는 다 되어있으니 협조해 달라고 부탁했다.</p>
       <p>이야기 중 <strong>장원석 필자</strong>가 "안동에서 학교 다닐 때 서로 얼굴을 아는 3개 학교 출신 재경분들이 정기적으로 만날 수 있는 모임이 있으면 좋겠다"고 제안했더니, 이상두 형이 적극 찬성하고 류 수석께서도 좋은 일이라며 의기투합하였다.</p>
       <p>필자가 모임의 모든 준비와 경비 전액을 負擔하겠다고 나서며 <strong>"총대를 메겠다"</strong>고 하였다.</p>
@@ -319,9 +319,9 @@ html[data-theme="dark"] .ygcl-card p { color: #e8e4d8; }
   </div>
 
   <div class="ygcl-item">
-    <div class="ygcl-pill">1976년 9월 14일 (화) — 2차 모임</div>
+    <div class="ygcl-pill">1976년 9월 14일 (화) - 2차 모임</div>
     <div class="ygcl-card">
-      <h2>2차 모임 — 회칙 초안 및 회원 추천 원칙</h2>
+      <h2>2차 모임 - 회칙 초안 및 회원 추천 원칙</h2>
       <p>조계사 뒤 한정식 <strong>"남강"</strong>에서 오찬을 하면서 본격적으로 모임 구성을 논의하였다.</p>
       <div class="ygcl-att"><strong>참석:</strong> 류혁인(안동중) · 이상두(안동중) · 석기홍(안동사범) · 손병도(안동농림) · 김명년(안동농림) · 김지학(안동사범) · 장원석(안동사범·필자)</div>
       <h3>결정 사항</h3>
@@ -336,9 +336,9 @@ html[data-theme="dark"] .ygcl-card p { color: #e8e4d8; }
   </div>
 
   <div class="ygcl-item">
-    <div class="ygcl-pill">1976년 11월 17일 (수) — 3차 모임</div>
+    <div class="ygcl-pill">1976년 11월 17일 (수) - 3차 모임</div>
     <div class="ygcl-card">
-      <h2>3차 모임 — 회칙 심의, 명칭 결정</h2>
+      <h2>3차 모임 - 회칙 심의, 명칭 결정</h2>
       <p>같은 <strong>"남강"</strong>에서 약 17명이 모여 회칙 초안을 심의하고 회 명칭을 결정하였다.</p>
       <div class="ygcl-att"><strong>참석:</strong> 이상두, 이용태, 석기홍, 손병도, 김명년, 김해길, 조주목, 송보열, 강표원, 김지학, 권화섭, 권태원, 권웅열, 권원기, 천봉석, 류동주, 장원석(필자) 등</div>
       <h3>결정 사항</h3>
@@ -349,7 +349,7 @@ html[data-theme="dark"] .ygcl-card p { color: #e8e4d8; }
         <li>회장 자격 : 정치인·고급공무원·군인·사업가 제외, 화합을 잘 이끌 수 있는 분</li>
         <li>총무 : 안동중고 출신 <strong>권화섭</strong>씨로 결정</li>
       </ul>
-      <h3>회 명칭 — 만장일치 결정</h3>
+      <h3>회 명칭 - 만장일치 결정</h3>
       <div class="ygcl-names">
         <span class="ygcl-tag">映湖會</span>
         <span class="ygcl-tag">경안친우회</span>
@@ -363,9 +363,9 @@ html[data-theme="dark"] .ygcl-card p { color: #e8e4d8; }
   </div>
 
   <div class="ygcl-item">
-    <div class="ygcl-pill">1977년 1월 18일 (화) — 4차 모임</div>
+    <div class="ygcl-pill">1977년 1월 18일 (화) - 4차 모임</div>
     <div class="ygcl-card">
-      <h2>4차 모임 — 창립총회 날짜·장소 확정</h2>
+      <h2>4차 모임 - 창립총회 날짜·장소 확정</h2>
       <p>"남강"으로 통보됐으나 류혁인·이용태·이상두·송보열·강표원·김명년 6명이 불참하여 휴회하고, 그 다음날 필자의 사무실에서 소수 인원이 모여 창립총회를 합의하였다.</p>
       <ul class="ygcl-rules">
         <li>창립총회 일시 : <strong>1977년 3월 26일(토) 오후 6시</strong></li>
@@ -390,7 +390,7 @@ html[data-theme="dark"] .ygcl-card p { color: #e8e4d8; }
     <li>회의진행 : 김지학 · 류동주</li>
     <li>참석회원 소개 : 류동주</li>
     <li>창립취지 및 경과보고 : 張元碩</li>
-    <li>의결사항 : 회칙 상정(이상두 설명) — 원안대로 통과</li>
+    <li>의결사항 : 회칙 상정(이상두 설명) - 원안대로 통과</li>
     <li>임원선출 : 준비 모임에서 결정된 사항 전부 통과</li>
     <li>신입회원은 기존회원 3인 이상 추천, 회장단에서 심의 후 결정 · 정치인 회장 배제</li>
     <li>회비 : 초창기 당분간 없고 자발적 기부금으로 운영</li>

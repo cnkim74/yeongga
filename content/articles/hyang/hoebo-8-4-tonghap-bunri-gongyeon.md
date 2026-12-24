@@ -9,7 +9,7 @@ cover: "/archive-photos/hoebo/8-4/p01-1.webp"
 visibility: public
 ---
 
-> *편집실 안내 — 《영가회보》 8-4호(2022년 10월 15일 발행) 1면 머리기사를 지면 그대로 옮겼습니다. 원문의 개인 생년은 싣지 않았습니다.*
+> *편집실 안내 - 《영가회보》 8-4호(2022년 10월 15일 발행) 1면 머리기사를 지면 그대로 옮겼습니다. 원문의 개인 생년은 싣지 않았습니다.*
 
 ![2022 영가희망포럼](/archive-photos/hoebo/8-4/p01-1.webp)
 *영가회가 마련한 2022 영가희망포럼이 9월15일 성황리에 개최됐다*
@@ -30,7 +30,7 @@ visibility: public
 
 ## 함께 보기
 
-- [2022 영가희망포럼 — 정·관·학·경제계 200여명 참석 (5~7면 기획특집)](/archive/moim/hoebo-8-4-yeongga-himang-forum-2022)
+- [2022 영가희망포럼 - 정·관·학·경제계 200여명 참석 (5~7면 기획특집)](/archive/moim/hoebo-8-4-yeongga-himang-forum-2022)
 - [출향기업 대표들과 안동시장 등 간담회 가져](/archive/moim/hoebo-8-4-chulhyang-gidaep-gandamhoe)
 - [예천·안동 행정통합 급물살 탈 듯](/archive/hyang/hoebo-8-3-tonghap-geupmulsal) (8-3호)
 
