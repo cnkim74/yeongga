@@ -69,7 +69,7 @@ export default async function GalleryPage({
       photo_count: g.albums.reduce((n, al) => n + al.photo_count, 0),
     }));
   // 회장기에 들지 못한 앨범(날짜가 없는 것)은 따로 두지 않는다 — 정리 대상.
-  // 다만 책에 날짜가 없어 일부러 모아 둔 앨범(slug 가 ev-undated- 로 시작)은 맨 아래 〈날짜 미상〉 칸에 보인다.
+  // 다만 책에 날짜가 없어 일부러 모아 둔 앨범(slug 가 ev-undated- 로 시작)은 맨 아래 〈기타〉 칸에 보인다.
   const undated = shown.filter(
     (al) => al.slug.startsWith("ev-undated-") && !al.event_date && !al.year
   );
@@ -206,7 +206,7 @@ export default async function GalleryPage({
                             <div key={g.year ?? "etc"}>
                               <div className="flex items-baseline gap-3 mb-4">
                                 <h3 className="text-xl font-semibold text-[var(--color-ink)]">
-                                  {g.year ? `${g.year}년` : "연도 미상"}
+                                  {g.year ? `${g.year}년` : "기타"}
                                 </h3>
                                 <span className="text-sm text-[var(--color-ink-mute)]">
                                   앨범 {g.albums.length} · 사진 {g.photo_count}
@@ -227,8 +227,7 @@ export default async function GalleryPage({
                     <section id="undated" className="scroll-mt-28">
                       <div className="mb-8 flex items-end gap-5 border-b-2 border-[var(--color-ink)] pb-4">
                         <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-4 gap-y-1">
-                          <h2 className="display-md text-2xl sm:text-3xl">날짜 미상</h2>
-                          <span className="text-[var(--color-ink-mute)]">책에 날짜가 없어 회장기에 넣지 못한 사진</span>
+                          <h2 className="display-md text-2xl sm:text-3xl">기타</h2>
                           <span className="ml-auto text-sm text-[var(--color-ink-mute)]">
                             앨범 {undated.length} · 사진 {undated.reduce((n, al) => n + al.photo_count, 0)}
                           </span>

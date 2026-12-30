@@ -7093,6 +7093,64 @@ async function init(client: Client) {
     await markMigration(client, "yeongi-8dae-hoebo-line-2026-12-30-v1");
   }
 
+  // 갤러리 — '연도 미상'·'날짜를 알 수 없는'·'책에 캡션 없음'·'사진 속 현수막'·'편집실 판단' 같은 말을 빼고
+  // 사진과 출처만 남긴다 (2026-12-30 사용자 요청). content/gallery/events.json 과 같은 내용.
+  if (!(await hasMigration(client, "gallery-plain-captions-2026-12-30-v1"))) {
+    const book = "《영가회 40년사》";
+    const names: [string, string][] = [
+      ["ev-era1-40y-hwabo", "제1대 김해길 회장 시기 사진"],
+      ["ev-era2-40y-hwabo", "제2대 류목기 회장 시기 사진"],
+      ["ev-undated-40y-hwabo", `${book} 화보`],
+    ];
+    const descs: [string, string][] = [
+      ["ev-era1-40y-hwabo", `${book} 화보 479·484쪽`],
+      ["ev-era2-40y-hwabo", `${book} 화보 476~478쪽`],
+      ["ev-undated-40y-hwabo", `${book} 화보 489·499쪽`],
+      ["ev-2003-1215-bokjuhoe", `${book} 화보 480쪽`],
+      ["ev-2008-1125-uljin", `하반기 산업문화 탐방 · ${book} 147쪽, 화보 489쪽`],
+      ["ev-2009-cheongnamdae", `${book} 화보 490쪽`],
+      ["ev-2009-9gaegyo", `${book} 화보 496쪽`],
+      ["ev-2014-0417-junggyeong", `${book} 화보 501쪽`],
+      ["ev-2016-hyangwoohoe", `${book} 화보 505쪽`],
+      ["ev-2018-1027-9gaegyo", `서울시인재개발원 · ${book} 323쪽, 화보 506~507쪽`],
+    ];
+    // 긴 말부터 지운다(짧은 말이 긴 말의 앞부분이라서)
+    const cutDesc = [
+      " · 책에 캡션 없음, 같은 쪽 사진",
+      " · 책에 캡션 없음",
+      " · 현수막에 연도 없음",
+      " · 사진 속 현수막 2003年 4月 15日 永嘉會",
+      " · 사진 속 현수막",
+    ];
+    const cutTitle = [
+      " — 사진 속 현수막 〈본부석〉",
+      " — 사진 속 간판 〈홍가네 한우 설곰탕〉",
+      " (사진 속 현수막)",
+    ];
+    await client.batch(
+      [
+        ...names.map(([slug, name]) => ({
+          sql: "UPDATE photo_categories SET name = ? WHERE slug = ?",
+          args: [name, slug],
+        })),
+        ...descs.map(([slug, desc]) => ({
+          sql: "UPDATE photo_categories SET description = ? WHERE slug = ?",
+          args: [desc, slug],
+        })),
+        ...cutDesc.map((s) => ({
+          sql: "UPDATE photos SET description = REPLACE(description, ?, '') WHERE instr(description, ?) > 0",
+          args: [s, s],
+        })),
+        ...cutTitle.map((s) => ({
+          sql: "UPDATE photos SET title = REPLACE(title, ?, '') WHERE instr(title, ?) > 0",
+          args: [s, s],
+        })),
+      ],
+      "write"
+    );
+    await markMigration(client, "gallery-plain-captions-2026-12-30-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행

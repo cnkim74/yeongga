@@ -190,7 +190,7 @@ export function GalleryPhotoPicker({
                         </div>
                         <div className="p-2">
                           <div className="text-xs text-[var(--color-notion-mute)]">
-                            {a.year ?? "연도 미상"} · {a.count}장
+                            {a.year ?? "기타"} · {a.count}장
                             {a.hidden ? " · 숨김" : ""}
                           </div>
                           <div className="text-sm leading-snug line-clamp-2">
