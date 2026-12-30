@@ -6976,6 +6976,48 @@ async function init(client: Client) {
     await markMigration(client, "board-2026-unyeong3-docdates-2026-12-24-v1");
   }
 
+  // 행사 글 3편과 갤러리 앨범 2개 (2026-12-30 사용자 요청) — 영가골프회 결성(2022.3.25),
+  // 영가장년회 출범(2026.1.29), 영가골프회 제2대 회장 취임(2026.11.26).
+  // 본문·사진 설명은 사용자가 준 〈행사3건 게시추천 최종〉 원고 그대로.
+  if (!(await hasMigration(client, "moim-golf-jangnyeon-2026-12-30-v1"))) {
+    for (const slug of [
+      "8dae-2022-golfhoe-gyeolseong",
+      "9dae-2026-jangnyeonhoe-chulbeom",
+      "9dae-2026-golfhoe-2dae-chuim",
+    ]) {
+      await syncArticleFromFile(client, "moim", slug);
+    }
+    const gfile = path.join(process.cwd(), "content", "gallery", "events-2026.json");
+    if (fs.existsSync(gfile)) {
+      const events = (
+        JSON.parse(fs.readFileSync(gfile, "utf8")) as {
+          slug: string; year: number; event_date: string | null; name: string;
+          description: string; source: string;
+          photos: { url: string; title: string; source: string }[];
+        }[]
+      ).filter((x) => x.slug === "ev-2026-0129-jangnyeonhoe" || x.slug === "ev-2026-1126-golfhoe");
+      for (const e of events) {
+        await client.execute({
+          sql: `INSERT OR IGNORE INTO photo_categories (name, slug, description, cover_url, position, year, event_date, hidden)
+                VALUES (?, ?, ?, ?, 0, ?, ?, 0)`,
+          args: [e.name, e.slug, e.description, e.photos[0]?.url ?? null, e.year, e.event_date],
+        });
+        const found = await client.execute({ sql: "SELECT id FROM photo_categories WHERE slug = ?", args: [e.slug] });
+        const cid = Number((found.rows[0] as unknown as { id: number }).id);
+        await client.batch(
+          e.photos.map((ph, pos) => ({
+            sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+                  SELECT ?, ?, ?, ?, ?, ?, 'public'
+                  WHERE NOT EXISTS (SELECT 1 FROM photos WHERE category_id = ? AND image_url = ?)`,
+            args: [cid, ph.title, ph.source, ph.url, e.event_date ?? String(e.year), pos, cid, ph.url] as (string | number | null)[],
+          })),
+          "write"
+        );
+      }
+    }
+    await markMigration(client, "moim-golf-jangnyeon-2026-12-30-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
