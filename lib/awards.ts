@@ -37,7 +37,7 @@ export const CONTRIBUTOR_ROWS: ContributorRow[] = [
   {
     name: "초대회장 김해길",
     text: "초대 김해길 회장은 1998년 10월 23일까지 21년 7개월 동안 영가회로 명칭을 변경하고 1982년 3월 『영가문화』제1집과 1998년 7월 제2집 『그단새 스무해가』 등 회원문집을 발간하고 회원을 117명으로 늘려 22년동안 장기간 봉사하였다.",
-    href: "/archive/geul/1dae-kim-haegil",
+    href: "/archive/yeongi/1st-hgkim-01",
   },
 ];
 
