@@ -7018,6 +7018,22 @@ async function init(client: Client) {
     await markMigration(client, "moim-golf-jangnyeon-2026-12-30-v1");
   }
 
+  // 갤러리 〈영가골프회 첫 월례회〉 앨범에 사용자가 준 사진 1장 추가 (2026-12-30 사용자 요청)
+  if (!(await hasMigration(client, "gallery-2022-golf1-photo2-2026-12-30-v1"))) {
+    const url = "/archive-photos/gallery/2022/2022-golf1/02.webp";
+    await client.execute({
+      sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+            SELECT k.id, '영가골프회 첫 월례회', NULL, ?,
+                   (SELECT taken_at FROM photos WHERE category_id = k.id ORDER BY position LIMIT 1),
+                   (SELECT COALESCE(MAX(position), -1) + 1 FROM photos WHERE category_id = k.id), 'public'
+            FROM photo_categories k
+            WHERE k.slug = 'ev-2022-golf1'
+              AND NOT EXISTS (SELECT 1 FROM photos WHERE category_id = k.id AND image_url = ?)`,
+      args: [url, url],
+    });
+    await markMigration(client, "gallery-2022-golf1-photo2-2026-12-30-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
