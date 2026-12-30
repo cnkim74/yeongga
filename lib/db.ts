@@ -7079,6 +7079,20 @@ async function init(client: Client) {
     await markMigration(client, "cover-40nyeonsa-2026-12-30-v1");
   }
 
+  // 연혁 8대 문상부 회장 글 『영가회보』 발행 재개 항목 — 9-7호 풀이 줄 삭제, 첫 줄은 '…부터 발행'으로 (2026-12-30 사용자 요청)
+  if (!(await hasMigration(client, "yeongi-8dae-hoebo-line-2026-12-30-v1"))) {
+    await client.execute({
+      sql: `UPDATE articles SET body = REPLACE(REPLACE(body, ?, ?), ?, ''), updated_at = CURRENT_TIMESTAMP
+            WHERE chapter = 'yeongi' AND slug = '8dae-chuim'`,
+      args: [
+        "2021년 9월&lt;8-1호&gt;부터 2026년 11월 현재&lt;9-7호&gt; 발행",
+        "2021년 9월&lt;8-1호&gt;부터 발행",
+        "<p>※영가회보 9-7호는 ‘9대 박대섭 회장 체제에 7번째 발행했다’는 의미임</p>",
+      ],
+    });
+    await markMigration(client, "yeongi-8dae-hoebo-line-2026-12-30-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
