@@ -20,6 +20,9 @@ export const metadata = {
 
 export const dynamic = "force-dynamic";
 
+/** 맨 아래 〈기타〉 칸에 함께 두는 앨범 — 1대 목록 끝의 '기타'와 합침 (2026-12-30 사용자 요청) */
+const ETC_ERA_SLUG = "ev-era1-40y-hwabo";
+
 export default async function GalleryPage({
   searchParams,
 }: {
@@ -54,6 +57,7 @@ export default async function GalleryPage({
   const eraGroups = ERAS.map((era) => ({
     era,
     albums: shown.filter((al) => {
+      if (al.slug === ETC_ERA_SLUG) return false;
       // 날짜가 없어도 편집실이 회장기를 정해 둔 앨범(slug 가 ev-era<대>- 로 시작)은 그 회장기에 둔다
       const m = /^ev-era(\d)-/.exec(al.slug);
       if (m && !al.event_date && !al.year) return Number(m[1]) === era.dae;
@@ -70,9 +74,10 @@ export default async function GalleryPage({
     }));
   // 회장기에 들지 못한 앨범(날짜가 없는 것)은 따로 두지 않는다 — 정리 대상.
   // 다만 책에 날짜가 없어 일부러 모아 둔 앨범(slug 가 ev-undated- 로 시작)은 맨 아래 〈기타〉 칸에 보인다.
-  const undated = shown.filter(
-    (al) => al.slug.startsWith("ev-undated-") && !al.event_date && !al.year
-  );
+  const undated = [
+    ...shown.filter((al) => al.slug === ETC_ERA_SLUG),
+    ...shown.filter((al) => al.slug.startsWith("ev-undated-") && !al.event_date && !al.year),
+  ];
 
   return (
     <>
