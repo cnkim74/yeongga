@@ -1,5 +1,5 @@
 ---
-title: "6대 김봉구 회장(2014.1.1.~2017.5.26)"
+title: "6대 김봉구 회장(2015.1.9.~2017.5.26)"
 date: "2015-01-09"
 author: "편집실"
 excerpt: "△ 예의와 염치로 무장됐으며 자립재정으로 운영되는 모범적인 조직으로 자긍심 고취"
@@ -10,7 +10,7 @@ visibility: public
 <div class="ygpr-profile-wrap">
   <img src="/presidents/06.jpg" alt="6대 김봉구 회장" class="ygpr-photo">
   <div class="ygpr-intro">
-    <strong>6대 김봉구 회장</strong>(2014.1.1.~2017.5.26)
+    <strong>6대 김봉구 회장</strong>(2015.1.9.~2017.5.26)
   </div>
 </div>
 

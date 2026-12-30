@@ -7151,6 +7151,36 @@ async function init(client: Client) {
     await markMigration(client, "gallery-plain-captions-2026-12-30-v1");
   }
 
+  // '기타' 앨범 3개는 제목 한 줄만 — 제목 밑 설명을 뺀다 (2026-12-30 사용자 요청). 쪽수는 사진마다 적혀 있다.
+  if (!(await hasMigration(client, "gallery-etc-no-desc-2026-12-30-v1"))) {
+    await client.execute(
+      `UPDATE photo_categories SET description = ''
+       WHERE slug IN ('ev-era1-40y-hwabo', 'ev-era2-40y-hwabo', 'ev-undated-40y-hwabo')`
+    );
+    await markMigration(client, "gallery-etc-no-desc-2026-12-30-v1");
+  }
+
+  // 6대 김봉구 회장 재임 시작을 2014.1.1 → 2015.1.9 로 바로잡음 (2026-12-30 사용자 요청)
+  // 근거: 《영가회 40년사》 239쪽 "2015년 1월 9일 취임". 끝(2017.5.26)은 285쪽과 맞아 그대로.
+  if (!(await hasMigration(client, "6dae-term-2015-2026-12-30-v1"))) {
+    const pairs: [string, string][] = [
+      ["2014.1.1.~2017.5.26", "2015.1.9.~2017.5.26"],
+      ["회장 - 2014~2017", "회장 - 2015~2017"],
+      ["김봉구 회장기 (2014~2017)", "김봉구 회장기 (2015~2017)"],
+      ["김봉구 회장기(2014~2017)", "김봉구 회장기(2015~2017)"],
+    ];
+    await client.batch(
+      pairs.map(([a, b]) => ({
+        sql: `UPDATE articles SET title = REPLACE(title, ?, ?), body = REPLACE(body, ?, ?),
+                updated_at = CURRENT_TIMESTAMP
+              WHERE instr(title, ?) > 0 OR instr(body, ?) > 0`,
+        args: [a, b, a, b, a, a],
+      })),
+      "write"
+    );
+    await markMigration(client, "6dae-term-2015-2026-12-30-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
