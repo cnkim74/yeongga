@@ -97,6 +97,15 @@ const YEONGI_ALBUMS: Record<string, { main?: string; albums: string[] }> = {
   },
 };
 
+/**
+ * 행사(moim) 글 아래에 사진을 바로 보여 줄 앨범 (2026-12-30 사용자 요청 — 영가골프회).
+ * 본문에 이미 들어간 사진은 빼고 보여 준다.
+ */
+const MOIM_ALBUMS: Record<string, { main?: string; albums: string[] }> = {
+  "9dae-2026-golfhoe-2dae-chuim": { main: "ev-2026-1126-golfhoe", albums: [] },
+  "8dae-2022-golfhoe-gyeolseong": { main: "ev-2022-golf1", albums: [] },
+};
+
 export type RelatedAlbums = {
   /** 같은 행사 앨범 — 사진을 바로 보여 준다 */
   main: {
@@ -116,13 +125,18 @@ export type RelatedAlbums = {
   }[];
 };
 
-/** 이 연혁 글에 붙일 앨범. 공개 사진이 있는 앨범만 — 없으면 null. */
+/** 이 글(연혁·행사)에 붙일 앨범. 공개 사진이 있는 앨범만 — 없으면 null. */
 export async function getRelatedAlbums(
   chapter: string,
-  articleSlug: string
+  articleSlug: string,
+  bodyHtml = ""
 ): Promise<RelatedAlbums | null> {
-  if (chapter !== "yeongi") return null;
-  const entry = YEONGI_ALBUMS[articleSlug];
+  const entry =
+    chapter === "yeongi"
+      ? YEONGI_ALBUMS[articleSlug]
+      : chapter === "moim"
+        ? MOIM_ALBUMS[articleSlug]
+        : undefined;
   if (!entry) return null;
 
   // publicOnly=true · 숨긴 앨범 제외 — 사진 란과 같은 기준으로 공개된 것만
@@ -135,6 +149,7 @@ export async function getRelatedAlbums(
     if (album && album.photo_count > 0) {
       const photos = (await listPhotosByCategory(entry.main))
         .filter((p) => p.visibility === "public")
+        .filter((p) => chapter !== "moim" || !bodyHtml.includes(p.image_url))
         .sort((a, b) => a.position - b.position || a.id - b.id);
       if (photos.length > 0) {
         main = {

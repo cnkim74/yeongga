@@ -83,7 +83,7 @@ export default async function ArticlePage({
     listChapterArticles(chapter),
     listAuthorAvatars(),
     getTagsForArticle(article.id).catch(() => [] as string[]),
-    getRelatedAlbums(chapter, slug).catch(() => null),
+    getRelatedAlbums(chapter, slug, article.html).catch(() => null),
   ]);
   const idx = all.findIndex((a) => a.slug === slug);
   const prev = idx >= 0 ? all[idx + 1] : undefined;
@@ -234,7 +234,7 @@ export default async function ArticlePage({
             />
           )}
 
-          {/* 관련 사진 — 사진 란 앨범 (연혁 글) */}
+          {/* 관련 사진 — 사진 란 앨범 (연혁 글, 일부 행사 글) */}
           {!isLocked && related?.main && (
             <section className="mt-14 pt-10 border-t border-[var(--color-rule)]">
               <h2 className="display-md text-xl mb-1">{related.main.name}</h2>
