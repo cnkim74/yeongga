@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getChapterMeta } from "@/lib/chapter-meta-db";
 import {
+  CONTRIBUTOR_ROWS,
   CULTURE_ROWS,
   CULTURE_CHARTER,
   GOOD_ROWS,
@@ -26,6 +27,7 @@ export const revalidate = 600;
 const open = (href?: string): href is string => !!href && !isBlindedHref(href);
 
 const SECTIONS = [
+  { id: "gongheon", label: "영가회 공헌자", count: CONTRIBUTOR_ROWS.length },
   { id: "munhwa", label: "영가문화상", count: CULTURE_ROWS.length },
   { id: "seonhaeng", label: "영가선행상", count: GOOD_ROWS.length },
   { id: "gongro", label: "공로상", count: MERIT_ROWS.length },
@@ -38,17 +40,19 @@ function SectionHead({
   children,
 }: {
   id: string;
-  hanja: string;
+  hanja?: string;
   title: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   return (
     <div id={id} className="scroll-mt-28 mb-8 border-b-2 border-[var(--color-ink)] pb-4">
-      <div className="kicker text-[var(--color-ink-mute)] mb-2">{hanja}</div>
-      <h2 className="display-md text-2xl sm:text-3xl mb-3">{title}</h2>
-      <p className="text-sm text-[var(--color-ink-mute)] max-w-2xl leading-relaxed">
-        {children}
-      </p>
+      {hanja && <div className="kicker text-[var(--color-ink-mute)] mb-2">{hanja}</div>}
+      <h2 className={`display-md text-2xl sm:text-3xl ${children ? "mb-3" : ""}`}>{title}</h2>
+      {children && (
+        <p className="text-sm text-[var(--color-ink-mute)] max-w-2xl leading-relaxed">
+          {children}
+        </p>
+      )}
     </div>
   );
 }
@@ -185,8 +189,36 @@ export default async function AwardsPage() {
         </div>
       </section>
 
-      {/* 영가문화상 */}
+      {/* 영가회 공헌자 (2026-12-30 사용자 요청) — 본문은 주신 원고 그대로 */}
       <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-6xl px-6">
+          <SectionHead id="gongheon" title="영가회 공헌자" />
+          <ul className="space-y-6">
+            {CONTRIBUTOR_ROWS.map((c) => (
+              <li
+                key={c.name}
+                className="rounded-xl border border-[var(--color-rule)] bg-[var(--color-bg-soft)] px-6 py-8 sm:px-10 sm:py-10"
+              >
+                <h3 className="font-serif text-xl sm:text-2xl mb-4">{c.name}</h3>
+                <p className="max-w-3xl font-serif text-base sm:text-lg leading-loose text-[var(--color-ink)]">
+                  {c.text}
+                </p>
+                {open(c.href) && (
+                  <Link
+                    href={c.href}
+                    className="inline-block mt-5 text-sm underline underline-offset-4 text-[var(--color-ink-soft)] hover:text-[var(--color-ink)]"
+                  >
+                    기록 보기
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 영가문화상 */}
+      <section className="py-20 sm:py-24 border-t border-[var(--color-rule)]">
         <div className="mx-auto max-w-6xl px-6">
           <SectionHead id="munhwa" hanja="永嘉文化賞" title="영가문화상">
             안동에 살며 사회발전과 문화예술 활동에 남모르게 이바지해 온 사람과
