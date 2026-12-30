@@ -7034,6 +7034,33 @@ async function init(client: Client) {
     await markMigration(client, "gallery-2022-golf1-photo2-2026-12-30-v1");
   }
 
+  // 갤러리 〈영가골프회 제2대 회장 취임〉(2026.11.26) 앨범에 사용자가 준 사진 29장 추가 (2026-12-30 사용자 요청).
+  // 폴더의 33장 중 4장은 이미 앨범에 있어 뺐다. 상 이름은 사진 속 시상판 글자 그대로.
+  if (!(await hasMigration(client, "gallery-2026-1126-golfhoe-more-2026-12-30-v1"))) {
+    const gfile = path.join(process.cwd(), "content", "gallery", "events-2026.json");
+    if (fs.existsSync(gfile)) {
+      const e = (
+        JSON.parse(fs.readFileSync(gfile, "utf8")) as {
+          slug: string; event_date: string;
+          photos: { url: string; title: string; source: string }[];
+        }[]
+      ).find((x) => x.slug === "ev-2026-1126-golfhoe");
+      if (e) {
+        await client.batch(
+          e.photos.map((ph, pos) => ({
+            sql: `INSERT INTO photos (category_id, title, description, image_url, taken_at, position, visibility)
+                  SELECT k.id, ?, ?, ?, ?, ?, 'public' FROM photo_categories k
+                  WHERE k.slug = ?
+                    AND NOT EXISTS (SELECT 1 FROM photos WHERE category_id = k.id AND image_url = ?)`,
+            args: [ph.title, ph.source, ph.url, e.event_date, pos, e.slug, ph.url] as (string | number)[],
+          })),
+          "write"
+        );
+      }
+    }
+    await markMigration(client, "gallery-2026-1126-golfhoe-more-2026-12-30-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
