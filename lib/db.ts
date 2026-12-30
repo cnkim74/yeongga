@@ -7061,6 +7061,24 @@ async function init(client: Client) {
     await markMigration(client, "gallery-2026-1126-golfhoe-more-2026-12-30-v1");
   }
 
+  // 《영가회 40년사》 자리에 《영가문화》 표지가 들어가 있던 두 곳(이북 '40년사 책자', 연혁 7대 회장 글)을
+  // 실제 40년사 표지(永嘉會 四十年史, 교보문고 이미지)로 교체 (2026-12-30 사용자 요청).
+  // 《영가문화》 제1집 글·앨범의 표지는 그 책 표지가 맞으므로 건드리지 않는다.
+  if (!(await hasMigration(client, "cover-40nyeonsa-2026-12-30-v1"))) {
+    const cover = "/archive-photos/books/yeongga-40nyeonsa-cover.webp";
+    await client.execute({
+      sql: `UPDATE ebooks SET cover_url = ?
+            WHERE title = '40년사 책자' AND cover_url LIKE '%/mp1az7rs-00cde481cacd.png'`,
+      args: [cover],
+    });
+    await client.execute({
+      sql: `UPDATE articles SET body = REPLACE(body, ?, ?)
+            WHERE chapter = 'yeongi' AND slug = '7dae-chuim'`,
+      args: ["https://cdn.yeongga.com/articles/mx4y83pn-f85079d66a1b.png", cover],
+    });
+    await markMigration(client, "cover-40nyeonsa-2026-12-30-v1");
+  }
+
   // 시드: 글 (content/articles/<chapter>/*.md → DB 업서트)
   // 한 번 시드된 후에는 cold-start 마다 다시 디스크 스캔하지 않도록 가드
   // 새 콘텐츠 파일이 추가됐을 때만 SEED_FROM_FILES=1 환경변수로 재실행
