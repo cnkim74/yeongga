@@ -122,6 +122,7 @@ export const CULTURE_ROWS: AwardRow[] = [
   {
     date: "2027. 1월",
     who: "안동청년유도회",
+    president: "박대섭",
   },
 ];
 
